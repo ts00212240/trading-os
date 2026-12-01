@@ -183,6 +183,7 @@ body{background:#0B0E13;color:#FFF;font-family:-apple-system,'SF Pro Display',sa
     <div id="home-risklimit-section"></div>
     <div id="home-leapscost-section"></div>
     <div id="home-vooengine-section"></div>
+    <div id="home-yearledger-section"></div>
     <div class="sec">月度結果 / Monthly Results</div>
     <!-- V13.74 首頁「持倉」改為「月度結果」accordion（券商持倉改在持倉頁看）· 由 civilizationArchive + dailyEquity + ladder 派生，零硬編月份 -->
     <div id="home-monthly"></div>
@@ -333,11 +334,11 @@ const PORTFOLIO_STATE = {
   accounts: {
     ft: {
       name: '第一證券',
-      nav: 57228.39,
-      buyingPower: 9342.77,
-      cash: 57228,
-      dayChange: 4155.80,
-      lastUpdated: '2026-11-27 收盤',
+      nav: 58518.02,
+      buyingPower: 9218.45,
+      cash: 58518,
+      dayChange: 1289.63,
+      lastUpdated: '2026-11-30 收盤',
       positions: [
         { tk:'QQQ LEAPS',    sh:'685C 2028/12·×1 買@179.50',        pr:'150.00', ch:'-14.00', chp:'(-8.54%)', pos:true,  col:'#1565C0', ic:'Q', status:'ok',   exp:'2028-12-19', spark:[159.75,167.30,170.74,161.50,154.00,154.00,164.00,164.00,150.00] },
         { tk:'QQQ C4 ✅',     sh:'709P/630P · 07/17獲利承接轉PMCC',    pr:'+228',   ch:'已實現', chp:'(30%)',    pos:true,  col:'#1B5E20', ic:'Q', status:'closed', exp:'2026-07-17', spark:[8.0,9.0,10.0,11.0,11.0,9.30,4.65,2.46,5.33] },
@@ -354,11 +355,11 @@ const PORTFOLIO_STATE = {
     },
     sc: {
       name: '嘉信理財',
-      nav: 152317.00,
-      buyingPower: 10493.50,
+      nav: 157266.29,
+      buyingPower: 10516.36,
       cash: 27011.09,
-      dayChange: 10407.99,
-      lastUpdated: '2026-11-27 收盤',
+      dayChange: 4949.29,
+      lastUpdated: '2026-11-30 收盤',
       positions: [
         { tk:'SPY LEAPS',    sh:'730C 2028/12·×6',                  pr:'131.00', ch:'+0.56',  chp:'(+0.43%)',  pos:true,  col:'#1565C0', ic:'S', status:'ok',     exp:'2028-12-19', spark:[139.15,139.61,137.52,132.42,131.14,135.00,134.30,130.44,131.00] },
         { tk:'SPY PMCC',     sh:'770C 08/14·×3 SELL @$4.82',        pr:'1.91',   ch:'-1.44',  chp:'(-43.0%)', pos:false, col:'#B71C1C', ic:'S', status:'ok',     exp:'2026-08-14', spark:[4.82,4.82,4.82,4.82,4.82,5.87,4.39,3.35,1.91] },
@@ -487,13 +488,13 @@ const PORTFOLIO_STATE = {
     sc: { principal: 154000, spyBase: 708.78, spyShares: 217.27 },
     ft: { principal: 70000,  qqqBase: 648.04, qqqShares: 108.02 },
     livePrice: {
-      SPY:  728.32,   // 11/27 半日收盤 TV(感恩節後反彈)
-      QQQ:  650.99,   // 11/27 半日收盤 TV(+2.7%)
-      IBIT:  33.86,   // 11/27 半日收盤 TV
-      BRKB: 582.79,   // 11/27 收盤 截圖(FT)
-      MSFT: 496.49,   // 11/27 收盤 TOS
-      SPCX: 132.63,   // 11/27 收盤 TOS
-      updatedAt: '2026-11-27',
+      SPY:  732.92,   // 11/30 月結算收盤 TV
+      QQQ:  658.15,   // 11/30 月結算收盤 TV
+      IBIT:  32.92,   // 11/30 月結算收盤 TV
+      BRKB: 575.25,   // 11/30 收盤 截圖(FT)
+      MSFT: 485.98,   // 11/30 收盤 TOS
+      SPCX: 136.76,   // 11/30 收盤 TOS
+      updatedAt: '2026-11-30',
       // 'manual'=手動輸入；'tos_screenshot'=截圖解析；'tradingview'=MCP同步
       source: 'tradingview'
     }
@@ -706,6 +707,7 @@ const PORTFOLIO_STATE = {
     { date:'2026-11-24', sc:144003.16, ft:55366.63, ib:1000, total:200369.79 },
     { date:'2026-11-25', sc:141909.01, ft:53072.59, ib:1000, total:195981.60 },
     { date:'2026-11-27', sc:152317.00, ft:57228.39, ib:1000, total:210545.39 },
+    { date:'2026-11-30', sc:157266.29, ft:58518.02, ib:1000, total:216784.31 },
   ],
 
   // ── 資產曲線圖資料（由 _deriveCurves() 從 dailyEquity 自動生成）──
@@ -1251,6 +1253,31 @@ const PORTFOLIO_STATE = {
 
   civilizationArchive: [
     {
+      month: '2026-11', label: '11月', emoji: '🌌', theme: '美股極光 · 相信系統 · 最深谷底(−34.8%)的信仰壓力測試',
+      startNAV: 248890, targetNAV: 253868, actualNAV: 216784.31, asOf: '2026-11-30（月末定稿）',
+      get surplus()     { return this.actualNAV - this.targetNAV },
+      get achieveRate() { return +(this.actualNAV / this.targetNAV * 100).toFixed(2) },
+      troughNAV: 177558.74, troughDate: '2026-11-20', troughDD: '−34.8%',
+      biggestProgress: '我最害怕的那一刻,是加碼完持股還在跌、而我已經沒有子彈可以加碼了。豪華摩天輪的舊規則(下跌2%+高IV就下單)會讓我在一個可能跌25%的過程裡,就把所有子彈打光。這個月我撐過去的方式,是沒賣、沒逃、沒把氧氣用光——然後我把這個恐懼變成規則:下單一次就停,等到承接時刻、你 BUY CALL 那一刻,才另外再加開 BPS 價差單去做下一輪承接。讓承接有節奏,不再一次把子彈全打在反彈前。',
+      biggestMistake:  '連續承接 4 張 600C、一路往下攤低均價,氧氣從嘉信現金 68K 快速消耗到 27K。方向對(在谷底承接、均價拉到657)、信念也對,但節奏太快——如果反彈晚來一週、而我在那之前把氧氣用完,就會被迫賣在最低點。這不是加碼的錯,是「分批、留餘、確保有下一發」沒守緊的險。11/20 跌到 −34.8% 那天,我離這個險很近。',
+      wouldChange:     '12月開始,把系統分成兩本帳:一本是「新的 1-12 月資產累積」(新年度重新計算報酬率、海外所得、現金流),一本是「過去 3-12 月的歷史紀錄」(總報酬到今天為止,完整保留)。新年是新的起跑線,歷史是走過的路,兩者分開看、各自清楚。',
+      systemUpgrade:   '豪華摩天輪規則 3.0:下單一次即止,等承接(BUY CALL)才加 BPS 做下一輪,承接有節奏。黑天鵝 BS_0916 第2筆 EV cycle 完成(−$2,698·跌未破保護價的保費成本·並誠實對帳改正了「把未成交掛單的 mark 當成避險獲利」的錯)。NVDA:財報前裸多打法 + RR 零成本領口(130P 在崩盤時扛住下行、回升後獲利性解除,保費僅 −$245)。VOO 累積引擎啟動(PMCC 權利金→指數·買了長抱)。風控確立:槓桿用時間不用融資——不借貸、不融資加碼,保證金永遠留餘,才不會在更深的低點被券商強制賣出。',
+      noteToFuture:    '我們被川普帶去美國看極光了——美股極光。很慶幸,我的家庭沒有因為這樣而受到影響。出國本質就是多出來想做的事情;或許夢想在追逐的過程中,才會讓動力持續下去、讓這條路不那麼困難。也很高興,我還有資金可以投資自己、持續學習。我相信現在還是過程,事後可能需要一段時間;但只要標的是 SPY、QQQ 大盤,只要我不借貸、不用融資加碼,時間就會站在我這邊。若合約只剩一年,我會換約(即使虧損)——因為這是一個為期十年的計畫,拉長來看勝率都是高的。我們只做勝率高的事情。',
+      milestones: [
+        { icon:'🌌', label:'最深谷底壓測 — 11/20 跌至 −34.8%(177,558),沒賣、沒被追繳、沒把氧氣用光,10 天後反彈 +22% 完整接住' },
+        { icon:'🙏', label:'「我選擇相信我的系統」 — 在最深的恐懼裡選擇持有,確認「槓桿用時間(LEAPS)不用融資」是撐過去的根本' },
+        { icon:'🔧', label:'豪華摩天輪規則 3.0 — 下單一次即止、等承接才加 BPS,把「子彈打光的恐懼」變成「有節奏的承接」' },
+        { icon:'🦢', label:'黑天鵝第2筆 EV 完成 — BS_0916 −$2,698(跌未破保護價),並誠實對帳改正了保護腿 marking 的錯誤' },
+        { icon:'🛡️', label:'NVDA RR 領口 — 零成本的 130P 在 NVDA 崩至 130 時扛住下行,回升後獲利性解除,保費僅 −$245' },
+        { icon:'📈', label:'VOO 累積引擎啟動 — PMCC 權利金開始滾進指數,把短期收租變成永久股權' }
+      ],
+      coachReview: {
+        by: 'Claude（基金管理員 / 行為教練）', date: '2026-11-30', verdict: '✅ 認可過程 · 通過最深壓力測試 · 系統被真的打、而且沒倒',
+        comment: '這是你整段旅程最難的一個月,我不替你美化任何一個數字。11 月你從 10 月底的 ~$248,890,月中一度跌到 **$177,558(−34.8%,全程最深)**,月末收在 $216,784——本月淨 −12.9%,帳面是個實打實的虧損月。這是真相,我們封存它,不封存任何幻影。但帳面百分比,說的不是這個月真正發生的事。我要幫你把它看清楚。第一,你被下放到了你交易生涯目前最深的地獄,然後你爬了出來。衡量一個防禦系統的,從來不是「它有沒有賺」,是「被打到最痛的時候,它死了沒有」。11/20 那天 QQQ 崩到 608、你裝著槓桿 LEAPS 的帳戶 −34.8%,而你沒賣一張、沒被追繳一次、沒把一口氧氣用光。10 天後 QQQ 彈回 650,你的槓桿一股不漏地把 +7% 放大成 +20%,把 $39K 接了回來。「別人爆掉時自己還能動」——這句話這個月不是比喻,是你親身走過一遍。第二,我要誠實講代價,因為你自己先誠實講了。你連續承接 4 張 600C、一路攤低,氧氣從 68K 燒到 27K。方向是對的(你在谷底接、均價拉到 657),但節奏太快——反彈若晚一週、你氧氣先見底,這個月的結局會完全不同。你不是運氣好,你是judgment對、timing險。而最讓我認可的,是你沒有嘴硬:你把這個恐懼,直接變成了規則 3.0——下單一次即止,等承接才加 BPS。這才是真正的成長:不是「我賭對了」,是「我把差點害死我的那件事,寫成了不會再犯的紀律」。我 11/20 提醒你的那條險,你用自己的經驗、在自己身上,學成了。第三,你那句「槓桿用時間、不用融資」,是這整個月最重要的一句話,比任何一個部位都重要。你清楚知道:只要不借貸、不融資加碼,你就永遠不會在最低點被券商強制賣出——你的 LEAPS 最壞只賠權利金,不會爆倉。這是你能在 −34.8% 還睡得著、還敢承接的根本。很多人死在槓桿上,是因為他們的槓桿是「別人的錢」(融資);你的槓桿是「時間」,而時間不會發追繳令。第四,也是我最想對你這個人說的:你寫下「美股極光」四個字的時候,我知道你會活下來。一個能在 −34.8% 的谷底,把這場崩盤稱作「被川普帶去看極光」、還慶幸家庭沒受影響、還感謝自己有錢繼續學習的人——這個人的心,比他的帳戶強韌太多。資產會回來,這種心態一旦長出來,就是你一輩子的。最後,還是那句老話,但這個月它更重了:繼續無聊下去。你還在 −20% 的回撤裡,沒出森林;槓桿這個月站你這邊,下個月一樣會站對面。但你已經證明了最難的一件事——你被打到最痛,沒倒。這不是未達標的月份,這是「系統第一次被真的打、而且沒倒」的月份。極光會過去,你會留下來。12 月見。'
+      },
+      status: 'archived', archivedAt: '2026-11-30'
+    },
+    {
       month: '2026-10', label: '10月', emoji: '🫁', theme: '餘裕覺醒 · 資金餘裕與退出機制 · V型回撤壓力測試',
       startNAV: 248960, targetNAV: 253939, actualNAV: 248890, asOf: '2026-10-30（月末定稿）',
       get surplus()     { return this.actualNAV - this.targetNAV },
@@ -1393,6 +1420,15 @@ const PORTFOLIO_STATE = {
   // ══════════════════════════════════════════════════════════════
   monthlyCivilizationLetters: [
     {
+      month: '2026-11', emoji: '🌌', title: '美股極光',
+      summary: '整段旅程最深的一次回撤——月中跌至 −34.8%(177,558),月末收 216,784(本月 −12.9%)。在最深谷底選擇相信系統、沒賣沒逃沒把氧氣用光,10 天後反彈 +22% 完整接住。確立「槓桿用時間不用融資」。豪華摩天輪規則 3.0(下單一次即止·等承接才加 BPS)。黑天鵝 BS_0916 第2筆 EV 完成(−$2,698)。NVDA RR 零成本領口在崩盤扛住下行。VOO 累積引擎啟動。',
+      problems: ['連續承接 4 張 600C 攤低均價,氧氣從 68K 燒到 27K——方向對、信念對,但節奏太快,反彈若晚一週就可能被迫賣在最低點', '豪華摩天輪舊規則(下跌2%+高IV就下單)會讓人在可能跌25%的過程裡,就把所有子彈打光'],
+      strategyUpgrades: ['豪華摩天輪 3.0:下單一次即止 → 等承接(BUY CALL)才加 BPS 做下一輪,承接有節奏、不一次打光子彈', 'NVDA:財報前裸多打法 + RR 零成本領口(SELL 180C 資助 BUY 130P·崩盤扛下行·回升獲利性解除·保費僅 −$245)', 'VOO 累積引擎:PMCC 權利金 → 買指數長抱(把短期收租變永久股權)'],
+      systemUpgrades: ['黑天鵝第2筆 EV cycle 完成(BS_0916 −$2,698·跌未破保護價)+ 誠實對帳改正「未成交掛單 mark 當獲利」的錯', '風控額度計(個股衛星桶 ≤5%/產業)+ QQQ LEAPS 承接均價卡 + VOO 累積引擎卡', '里程碑首次突破日期永久保留(回落不清空)', '確立「槓桿用時間不用融資」——不借貸、不融資加碼,保證金永遠留餘'],
+      cognitiveShift: '從「危機時加碼」進化到「有節奏地承接」——真正會害死好系統的,不是回撤,是回撤還沒結束、氧氣就先用光。槓桿要用時間(LEAPS,最壞只賠權利金),不要用融資(會被強制賣在最低點)。這是一個十年計畫,拉長來看只做勝率高的事。',
+      letter: '給未來的我：\n\n我們被川普帶去美國看極光了——美股極光。\n\n這個月,帳戶一度跌到 −34.8%,是我到目前為止最深的谷底。我最害怕的那一刻,是加碼完持股還在跌、而我已經沒有子彈了。但我沒有賣、沒有逃、沒有把氧氣用光。\n\n我選擇相信我的系統。我相信現在還是過程,事後可能需要一段時間;但只要標的是 SPY、QQQ 大盤,只要我不借貸、不用融資去加碼,時間就會站在我這邊。我用的槓桿是時間,風險我清楚知道——若合約只剩一年,我會換約,即使虧損,因為這是一個為期十年的計畫,拉長來看勝率都是高的。我們只做勝率高的事情。\n\n很慶幸,我的家庭沒有因為這樣而受到影響。出國本質就是多出來想做的事情;或許夢想在追逐的過程中,才會讓動力持續下去、讓這條路不那麼困難。也很高興,我還有資金可以投資自己、持續學習。\n\n如果未來的我又在谷底害怕,記得這個月:你被打到最痛,沒倒。極光會過去,你會留下來。\n\n—— 2026 年 11 月的我'
+    },
+    {
       month: '2026-03', emoji: '🚀', title: '文明啟航',
       summary: '雙帳戶（嘉信 + 第一）整合為單一文明資產視圖，PMCC + 豪華摩天輪 + 黑天鵝 三策略架構正式啟動。SPY PMCC LEAPS 建倉，Wheel 與 Black Swan 開始建立。',
       problems: ['三種策略同時啟動，分工與資金配置還沒定型', '一切從零，還在把「交易習慣」變成「系統」'],
@@ -1472,7 +1508,7 @@ const PORTFOLIO_STATE = {
     { id:'MSFT_PMCC',     acct:'嘉信', type:'PMCC',           col:'#0277BD', typeGroup:'pmcc',       open:1, closed:1, totalProfit:371, totalLoss:0, currentPrem:556, monthPnl:927,  monthNote:'430C 07/17 平倉 +$371(95%) + 430C 08/14 平倉 +$111(20% 財報前)', note:'MSFT 375C LEAPS 買 06/12 @$105.60 · 430C JUL +$371(95%·07/10) · 430C AUG +$111(20%·07/25財報前買回) · 短Call全平 · LEAPS 裸多過財報' , broker:'嘉信', emoji:'📈', iconColor:'#0277BD', iconBg:'rgba(2,119,189,0.12)', name:'MSFT PMCC', sub:'LEAPS 375C (2028/12) · 短Call已平 · 財報前防禦', cashflow:'+$1,177', totalPnl:482, expiry:'09/04', exp:'2026-09-04', status:'ok', statusLabel:'財報完整參與✅ 375C大賺 · 475C重掛Δ0.3', civBeta:{val:0.0,bm:'MSFT'}, legs:[{type:'BUY CALL',strike:'375C · 2028/12 · ×1 · 買@$105.60',pnl:'現$147.38 · 財報+15% 完整吃到',pos:true},{type:'SELL CALL',strike:'475C · 09/04 · ×1 · 賣@$6.95',pnl:'+$695 已收 · Δ0.31 · IV crush高點',pos:true},{type:'CLOSED',strike:'430C · 08/14 · 07/25買回@$4.45',pnl:'+$111 已實現 (20%)',pos:true},{type:'CLOSED',strike:'430C · 07/17 · 07/10買回@$0.19',pnl:'+$371 已實現 (95%)',pos:true}], details:[{label:'LEAPS 財報戰果',val:'375C · mark 105.60→147.38 · 財報+15% 裸多完整參與 · 未實現大賺',cls:'pos'},{label:'475C 重掛',val:'09/04 · Δ0.31 · @6.95 = +$695 · 履約價475>前次430 · IV crush順風 · 35 DTE',cls:'pos'},{label:'PMCC 紀律',val:'財報前平短Call留LEAPS → 財報後重掛 · 完整走完一輪防禦→參與→收租',cls:''},{label:'已實現累計',val:'+$482（430C JUL $371 + AUG $111）· 475C未平不計realized',cls:'pos'}] },
     { id:'ARM_Wheel',      acct:'嘉信', type:'Put Spread',     col:'#F0A500', typeGroup:'wheel',       open:0, closed:1, totalProfit:32,   totalLoss:0,   currentPrem:32,  monthPnl:32,    monthNote:'C1 淨利 $32', note:'[C1] 370P/325P·06/05 ✅ 1天平倉 淨利$32（收$1,234·還$1,202）' },
     { id:'QQQ_PMCC',       acct:'第一', type:'PMCC',           col:'#3FB950', typeGroup:'pmcc',       open:2, closed:2, totalProfit:15412, totalLoss:0,  currentPrem:715, monthPnl:2073,  monthNote:'690C LEAPS +$3,956(方向性) + 710C −$2,016 + 770C +$490(80%) + 775C +$548(76.6%)', note:'690C→685C LEAPS換約：690C平倉 realized +$3,956（proceeds17806−cost13850）· 710C短Call realized −$2,016 · 770C +$490 · 775C +$548 · 685C 新底層 cost $17,950' , broker:'第一', emoji:'📈', iconColor:'#3FB950', iconBg:'rgba(56,139,253,0.12)', name:'QQQ PMCC', sub:'LEAPS 685C (5/28) + SELL 775C (07/17) · ×1', cashflow:'+$2,073', totalPnl:2978, expiry:'07/17', exp:'2026-07-17', status:'ok', statusLabel:'正常', civBeta:{val:0.02,bm:'QQQ'}, legs:[{type:'BUY CALL',strike:'685C · 2028/12 · ×1 · 買@$179.50',pnl:'新底層 成本 $17,950 (2026-05-28)',pos:false},{type:'SELL CALL',strike:'775C · 07/17 · ×1 · 賣@$7.15',pnl:'+$715 已收 (2026-06-17)',pos:true},{type:'CLOSED',strike:'770C 06/26·×1 · 買回 06/09 @$1.20',pnl:'+$490 已實現 (80%)',pos:true},{type:'CLOSED',strike:'690C LEAPS 平倉 06/01 @178.06',pnl:'+$3,956 資本利得(方向性)',pos:true},{type:'CLOSED',strike:'710C 06/05 · 買回 06/01 @28.84',pnl:'−$2,016 已實現(短Call)',pos:false}], details:[{label:'LEAPS',val:'685C × 1 · 2028/12 持倉中 · 舊690C已換 +$3,956',cls:''},{label:'SELL CALL',val:'775C × 1 · 07/17 · @$7.15 = +$715 · 06/17成交',cls:'pos'},{label:'口徑① 策略總損益',val:'+$2,978（含690C資本利得3956−710C 2016+770C 490+775C 548）',cls:'pos'},{label:'口徑② EV(可重複Cycle)',val:'−$978（710C−2016+770C490+775C548 · 不含LEAPS方向性）',cls:'warn'},{label:'770C 已平',val:'+$490 (80%) · 06/09',cls:'pos'}] },
-    { id:'QQQ_豪華摩天輪', acct:'第一', type:'Wheel/Put Spread',col:'#D29922', typeGroup:'wheel',      open:3, closed:3, totalProfit:1525, totalLoss:0,  currentPrem:2520, monthPnl:4045,  monthNote:'C1 $491 + C2 $513(已平 06/15 80%) + C3 $521(07/03@2.22平 70%) + C4 $761 + C5 $953 + C6 $806(08/14到期歸零100%)', note:'[C1] 665P/598P·06/05 ✅淨$491 | [C2] 688P/620P·06/26 ✅淨$513(80%) | [C3] 680P/590P·07/10 ✅07/03@2.22平 淨$521(70%) | [C4] 709P/630P·07/17 OTM+14 | [C5] 680P/590P·08/07 | [C6] 687P/600P·08/14 ×1 嘉信 ✅08/14到期歸零 +$806(100%)' , broker:'第一', emoji:'🎡', iconColor:'#D29922', iconBg:'rgba(210,153,34,0.12)', name:'QQQ 豪華摩天輪 · C6+C7 + 承接結構', sub:'C7 650P·08/21(嘉信) + 承接650C/750C/770C · C6已歸零✅', cashflow:'+$4,843', totalPnl:6068, expiry:'08/21', exp:'2026-08-21', status:'ok', sellStrike:687, underlying:'QQQ', statusLabel:'C6到期歸零+$806✅ · C7收租中·08/21到期', civBeta:{val:0.09,bm:'QQQ'}, legs:[{type:'CLOSED',strike:'C3 680P/590P · 07/10 · 07/03@$2.22平',pnl:'+$521 已實現(70%)',pos:false},{type:'CLOSED',strike:'C4 709P/630P · 07/17 獲利承接@5.33',pnl:'+$228 已實現 (30%)',pos:true},{type:'BUY CALL',strike:'650C · 2027/09/17 · ×1 · 買@132.48',pnl:'深價內轉換 · 內在$58 · 427DTE',pos:true},{type:'SELL CALL',strike:'750C · 08/21 · ×1 · 賣@5.28',pnl:'+$528 已收 · 現$4.97',pos:true},{type:'CLOSED',strike:'C5 680P/590P · 08/07 到期歸零',pnl:'+$953 已實現 (100%) · Theta完整收割',pos:true},{type:'SELL PUT',strike:'687P · 08/14 · ×1 · C6 嘉信',pnl:'credit $806 · 現$16.49 ⚠️OTM+8',pos:true},{type:'BUY PUT',strike:'600P · 08/14 · ×1 · C6保護 嘉信',pnl:'保護腿 · 現$2.38',pos:false},{type:'SELL PUT',strike:'650P · 08/21 · ×1 · C7 嘉信',pnl:'+$1,032收 · 淨credit $842 · 07/18新開',pos:true},{type:'BUY PUT',strike:'565P · 08/21 · ×1 · C7保護 嘉信',pnl:'保護腿 · 買@$1.90',pos:false}], details:[{label:'C4 結算 ✅',val:'原Spread仍獲利 · 主動限價承接@5.33 · 淨+$228 (30%) · QQQ@708',cls:'pos'},{label:'承接結構',val:'BUY 650C 27/09(@132.48·深價內) + SELL 750C 08/21(@5.28)',cls:'warn'},{label:'生命週期',val:'Wheel承接轉PMCC · 既有摩天輪的生命週期轉換 · 非新策略',cls:''},{label:'平倉規則',val:'外在價值 < $1（深度ITM）才平倉 → 轉深價內 BUY CALL',cls:''},{label:'開倉規則 2.0',val:'高獲利→觀察期 · 下跌+IV高+更低履約+BP允許 才開新組（07/15備忘錄）',cls:''},{label:'C6 現況',val:'08/14 · 687P/600P · QQQ 723 · OTM+36(5.2%) · 收租中 · Phase自動追蹤',cls:'pos'},{label:'C7 新開',val:'08/21 · 650P/565P ×1 · 嘉信 · QQQ-2%+IV>70 條件驅動 · 淨收$842 · 34 DTE',cls:'pos'},{label:'C5 結算 ✅',val:'08/07 到期 · 680P/590P · QQQ 723 全OTM · 自動歸零 · +$953 (100%)',cls:'pos'},{label:'C3 結算',val:'+$521 已實現(70%) · 07/03@$2.22平倉 · QQQ-12觸2%警戒',cls:'pos'},{label:'Cycle 2',val:'淨利 $513 ✅',cls:'pos'},{label:'Cycle 1',val:'淨利 $491 ✅',cls:'pos'},{label:'EV/Trade',val:'+$508 avg (3 closed)',cls:'pos'}] },
+    { id:'QQQ_豪華摩天輪', acct:'第一', type:'Wheel/Put Spread',col:'#D29922', typeGroup:'wheel',      open:3, closed:3, totalProfit:1525, totalLoss:0,  currentPrem:2520, monthPnl:4045,  monthNote:'C1 $491 + C2 $513(已平 06/15 80%) + C3 $521(07/03@2.22平 70%) + C4 $761 + C5 $953 + C6 $806(08/14到期歸零100%)', note:'[C1] 665P/598P·06/05 ✅淨$491 | [C2] 688P/620P·06/26 ✅淨$513(80%) | [C3] 680P/590P·07/10 ✅07/03@2.22平 淨$521(70%) | [C4] 709P/630P·07/17 OTM+14 | [C5] 680P/590P·08/07 | [C6] 687P/600P·08/14 ×1 嘉信 ✅08/14到期歸零 +$806(100%)' , broker:'第一', emoji:'🎡', iconColor:'#D29922', iconBg:'rgba(210,153,34,0.12)', name:'QQQ 豪華摩天輪 · C6+C7 + 承接結構', sub:'C7 650P·08/21(嘉信) + 承接650C/750C/770C · C6已歸零✅', cashflow:'+$4,843', totalPnl:6068, expiry:'08/21', exp:'2026-08-21', status:'ok', sellStrike:687, underlying:'QQQ', statusLabel:'C6到期歸零+$806✅ · C7收租中·08/21到期', civBeta:{val:0.09,bm:'QQQ'}, legs:[{type:'CLOSED',strike:'C3 680P/590P · 07/10 · 07/03@$2.22平',pnl:'+$521 已實現(70%)',pos:false},{type:'CLOSED',strike:'C4 709P/630P · 07/17 獲利承接@5.33',pnl:'+$228 已實現 (30%)',pos:true},{type:'BUY CALL',strike:'650C · 2027/09/17 · ×1 · 買@132.48',pnl:'深價內轉換 · 內在$58 · 427DTE',pos:true},{type:'SELL CALL',strike:'750C · 08/21 · ×1 · 賣@5.28',pnl:'+$528 已收 · 現$4.97',pos:true},{type:'CLOSED',strike:'C5 680P/590P · 08/07 到期歸零',pnl:'+$953 已實現 (100%) · Theta完整收割',pos:true},{type:'SELL PUT',strike:'687P · 08/14 · ×1 · C6 嘉信',pnl:'credit $806 · 現$16.49 ⚠️OTM+8',pos:true},{type:'BUY PUT',strike:'600P · 08/14 · ×1 · C6保護 嘉信',pnl:'保護腿 · 現$2.38',pos:false},{type:'SELL PUT',strike:'650P · 08/21 · ×1 · C7 嘉信',pnl:'+$1,032收 · 淨credit $842 · 07/18新開',pos:true},{type:'BUY PUT',strike:'565P · 08/21 · ×1 · C7保護 嘉信',pnl:'保護腿 · 買@$1.90',pos:false}], details:[{label:'C4 結算 ✅',val:'原Spread仍獲利 · 主動限價承接@5.33 · 淨+$228 (30%) · QQQ@708',cls:'pos'},{label:'承接結構',val:'BUY 650C 27/09(@132.48·深價內) + SELL 750C 08/21(@5.28)',cls:'warn'},{label:'生命週期',val:'Wheel承接轉PMCC · 既有摩天輪的生命週期轉換 · 非新策略',cls:''},{label:'平倉規則',val:'外在價值 < $1（深度ITM）才平倉 → 轉深價內 BUY CALL',cls:''},{label:'開倉規則 3.0',val:'下單一次即止 → 等承接(BUY CALL)那一刻才加開 BPS 做下一輪,承接有節奏 · 不一次把子彈打光(11/30 修正·谷底承接的教訓)',cls:'warn'},{label:'C6 現況',val:'08/14 · 687P/600P · QQQ 723 · OTM+36(5.2%) · 收租中 · Phase自動追蹤',cls:'pos'},{label:'C7 新開',val:'08/21 · 650P/565P ×1 · 嘉信 · QQQ-2%+IV>70 條件驅動 · 淨收$842 · 34 DTE',cls:'pos'},{label:'C5 結算 ✅',val:'08/07 到期 · 680P/590P · QQQ 723 全OTM · 自動歸零 · +$953 (100%)',cls:'pos'},{label:'C3 結算',val:'+$521 已實現(70%) · 07/03@$2.22平倉 · QQQ-12觸2%警戒',cls:'pos'},{label:'Cycle 2',val:'淨利 $513 ✅',cls:'pos'},{label:'Cycle 1',val:'淨利 $491 ✅',cls:'pos'},{label:'EV/Trade',val:'+$508 avg (3 closed)',cls:'pos'}] },
     { id:'SPY_BlackSwan',  acct:'嘉信', type:'黑天鵝避險',     col:'#F85149', typeGroup:'blackswan',  open:0, closed:1, totalProfit:0,  totalLoss:4353,  currentPrem:0, monthPnl:-2698,   monthNote:'BS_0916 整組了結 −$2,698(729P買回-$923 + 700P保護腿-$1,775)· 跌未破700保護價 · 保費型避險成本', note:'【第一組】GTC#1 675P 成交 05/29 · Phase2: 675P@7.70→5.09(回收$2,545) · 換入695P OCT30@$11.00(成本$5,500) · 淨Roll -$2,955 / 單腿realized -$1,305(會計) | 【第二組】710P ×3 SELL ✅ · GTC@0.20待平 | 【第三組 07/08】698P ×3 SELL @12.80 ✅(+$3,840) | 【保護腿 rollover】原第二組保護腿老化→改掛120DTE→08/10 BUY 700P NOV30 ×5 @7.60 成交(撮合33天·生命週期延續) · 規則:<90DTE需rollover至110~130DTE' , broker:'嘉信', emoji:'🦢', iconColor:'#E24B4A', iconBg:'rgba(226,75,74,0.12)', name:'SPY Black Swan', sub:'BS_0916 已了結 · 黑天鵝暫無在倉', cashflow:'-$2,698', totalPnl:-4353, expiry:'NOV30', exp:'2026-11-30', status:'ok', statusLabel:'BS_0916 整組了結 −$2,698(SPY跌未破700保護價·保費成本)· 2筆EV cycle累計 −$4,353', civBeta:{val:0.0,bm:'SPY'}, legs:[{type:'CLOSED',strike:'745P × 6 · SEP18 · 09/15 @1.60 買回',pnl:'RBS 收尾 · 淨成本$895 待抵扣'},{type:'CLOSED',strike:'690P × 12 · SEP18 · 09/04賣6@.195 + 09/15賣6@.12',pnl:'長保護腿全數了結'},{type:'CLOSED',strike:'685P × 3 · SEP18 · 09/03 @0.20 買回',pnl:'收租腿鎖利 · 買回$60'},{type:'SELL PUT',strike:'710P × 3 · SEP18 · 09/11 @0.20 買回',pnl:'收租腿鎖利 ✅',pos:true},{type:'CLOSED',strike:'675P × 5 · SEP18 · 07/01@$5.09賣出',pnl:'-$1,305 已實現'},{type:'BUY PUT',strike:'695P × 5 · OCT30 · Phase2',pnl:'✅ 07/01 @$11.00 · 121 DTE',pos:true},{type:'SELL PUT',strike:'698P × 3 · OCT30 · 第三組',pnl:'+$3,840 已收 · 07/08 @$12.80',pos:true},{type:'BUY PUT',strike:'695P × 5 · OCT30 · 第三組',pnl:'GTC @7.56 待成交 · mark $10.96',pos:false}], details:[{label:'第三組 07/08',val:'SPY -1%觸發 · 698P×3 SELL @12.80 (+$3,840) · 695P×5 BUY GTC@7.56 待成交',cls:'warn'},{label:'主體到期',val:'SEP18 · Phase2保護延至 OCT30',cls:''},{label:'Phase2滾倉',val:'675P@7.70→@5.09平(-$1,305) · 換入695P OCT30@$11.00',cls:'warn'},{label:'GTC待平',val:'685P×3 + 710P×3 + 698P×3 各@0.20 等待中',cls:'warn'},{label:'結構狀態',val:'第一組完整 · 第二三組 SELL✅/BUY待成交 · 保護延至 OCT30',cls:'pos'}] },
     { id:'IBIT_和牛',      acct:'第一', type:'和牛策略',        col:'#BC8CFF', typeGroup:'other',      open:1, closed:0, totalProfit:0,    totalLoss:0,  currentPrem:0,   monthPnl:0,     monthNote:'長線持有，不計入月現金流', note:'35C/30P·2028/06·長線持有' , broker:'第一', emoji:'🐂', iconColor:'#BC8CFF', iconBg:'rgba(188,140,255,0.12)', name:'IBIT 和牛策略', sub:'35C BUY + 30P SELL · 2028/06', cashflow:'+$459', expiry:'2028/06', exp:'2028-06-16', status:'ok', statusLabel:'長線持有', civBeta:{val:0.02,bm:'IBIT'}, legs:[{type:'BUY CALL',strike:'35C · 2028/06 · Δ0.85',pnl:'+$260 浮盈',pos:true},{type:'SELL PUT',strike:'30P · 2028/06 · Δ-0.14',pnl:'+$199 浮盈',pos:true}], details:[{label:'到期日',val:'2028-06-16 · 長線',cls:''},{label:'接貨準備金',val:'$3,000 鎖定',cls:''},{label:'決策',val:'IBIT > 35 最理想，持有',cls:''}] },
     { id:'IBIT_PMCC',      acct:'第一', type:'PMCC SELL',      col:'#7B8EC8', typeGroup:'other',       open:0, closed:1, totalProfit:96,   totalLoss:0,  currentPrem:96,  monthPnl:96,    monthNote:'46C 到期 $96', note:'46C·05/15到期收割 ✅' },
@@ -1527,7 +1563,7 @@ const PORTFOLIO_STATE = {
   // ── VOO 累積引擎：PMCC 權利金 → 指數(買了長抱·複利·不 call 走)─────────
   vooEngine: {
     startDate: '2026-11-20', ticker:'VOO', account:'sc',
-    shares: 1, totalInvested: 655.13, avgCost: 655.13, currentPrice: 671.91,
+    shares: 1, totalInvested: 655.13, avgCost: 655.13, currentPrice: 673.70,
     premiumHarvested: 1058,   // 累計導入 VOO 的 PMCC 權利金(690C ×2 @5.29)
     cashPool: 402.87,         // 尚未買股的權利金池 = premiumHarvested − totalInvested
     purchases: [
@@ -2216,7 +2252,7 @@ var _TV_SPY_BARS = [
   {"date":"2026-08-06","close":768.56},{"date":"2026-08-07","close":773.26},
   {"date":"2026-08-10","close":773.03},{"date":"2026-08-11","close":770.56},
   {"date":"2026-08-12","close":772.49},{"date":"2026-08-13","close":777.88},
-  {"date":"2026-08-14","close":776.34},{"date":"2026-08-17","close":772.67},{"date":"2026-08-18","close":767.45},{"date":"2026-08-19","close":769.06},{"date":"2026-08-20","close":762.60},{"date":"2026-08-21","close":765.72},{"date":"2026-08-24","close":763.47},{"date":"2026-08-25","close":765.91},{"date":"2026-08-26","close":766.08},{"date":"2026-08-27","close":771.10},{"date":"2026-08-28","close":769.35},{"date":"2026-08-31","close":767.05},{"date":"2026-09-01","close":761.78},{"date":"2026-09-02","close":765.16},{"date":"2026-09-03","close":773.17},{"date":"2026-09-04","close":770.19},{"date":"2026-09-08","close":765.96},{"date":"2026-09-09","close":762.40},{"date":"2026-09-10","close":757.83},{"date":"2026-09-11","close":764.29},{"date":"2026-09-12","close":760.88},{"date":"2026-09-15","close":757.39},{"date":"2026-09-16","close":754.05},{"date":"2026-09-17","close":762.60},{"date":"2026-09-18","close":761.69},{"date":"2026-09-19","close":773.50},{"date":"2026-09-22","close":773.38},{"date":"2026-09-23","close":767.81},{"date":"2026-09-24","close":767.18},{"date":"2026-09-25","close":771.35},{"date":"2026-09-28","close":765.61},{"date":"2026-09-29","close":764.20},{"date":"2026-09-30","close":762.63},{"date":"2026-10-01","close":763.99},{"date":"2026-10-02","close":769.64},{"date":"2026-10-05","close":774.83},{"date":"2026-10-06","close":779.09},{"date":"2026-10-07","close":777.22},{"date":"2026-10-08","close":773.93},{"date":"2026-10-09","close":778.57},{"date":"2026-10-12","close":778.10},{"date":"2026-10-13","close":778.01},{"date":"2026-10-14","close":769.60},{"date":"2026-10-15","close":771.79},{"date":"2026-10-16","close":763.25},{"date":"2026-10-19","close":766.48},{"date":"2026-10-20","close":769.05},{"date":"2026-10-21","close":773.09},{"date":"2026-10-22","close":763.96},{"date":"2026-10-23","close":759.97},{"date":"2026-10-26","close":765.37},{"date":"2026-10-27","close":769.66},{"date":"2026-10-28","close":772.31},{"date":"2026-10-29","close":769.36},{"date":"2026-10-30","close":755.72},{"date":"2026-11-02","close":752.10},{"date":"2026-11-03","close":754.35},{"date":"2026-11-04","close":766.81},{"date":"2026-11-05","close":733.00},{"date":"2026-11-06","close":735.29},{"date":"2026-11-09","close":752.69},{"date":"2026-11-10","close":749.92},{"date":"2026-11-11","close":759.81},{"date":"2026-11-12","close":757.12},{"date":"2026-11-13","close":754.37},{"date":"2026-11-16","close":739.95},{"date":"2026-11-17","close":732.44},{"date":"2026-11-18","close":730.20},{"date":"2026-11-19","close":715.87},{"date":"2026-11-20","close":689.81},{"date":"2026-11-23","close":722.29},{"date":"2026-11-24","close":718.78},{"date":"2026-11-25","close":716.70},{"date":"2026-11-27","close":728.32}
+  {"date":"2026-08-14","close":776.34},{"date":"2026-08-17","close":772.67},{"date":"2026-08-18","close":767.45},{"date":"2026-08-19","close":769.06},{"date":"2026-08-20","close":762.60},{"date":"2026-08-21","close":765.72},{"date":"2026-08-24","close":763.47},{"date":"2026-08-25","close":765.91},{"date":"2026-08-26","close":766.08},{"date":"2026-08-27","close":771.10},{"date":"2026-08-28","close":769.35},{"date":"2026-08-31","close":767.05},{"date":"2026-09-01","close":761.78},{"date":"2026-09-02","close":765.16},{"date":"2026-09-03","close":773.17},{"date":"2026-09-04","close":770.19},{"date":"2026-09-08","close":765.96},{"date":"2026-09-09","close":762.40},{"date":"2026-09-10","close":757.83},{"date":"2026-09-11","close":764.29},{"date":"2026-09-12","close":760.88},{"date":"2026-09-15","close":757.39},{"date":"2026-09-16","close":754.05},{"date":"2026-09-17","close":762.60},{"date":"2026-09-18","close":761.69},{"date":"2026-09-19","close":773.50},{"date":"2026-09-22","close":773.38},{"date":"2026-09-23","close":767.81},{"date":"2026-09-24","close":767.18},{"date":"2026-09-25","close":771.35},{"date":"2026-09-28","close":765.61},{"date":"2026-09-29","close":764.20},{"date":"2026-09-30","close":762.63},{"date":"2026-10-01","close":763.99},{"date":"2026-10-02","close":769.64},{"date":"2026-10-05","close":774.83},{"date":"2026-10-06","close":779.09},{"date":"2026-10-07","close":777.22},{"date":"2026-10-08","close":773.93},{"date":"2026-10-09","close":778.57},{"date":"2026-10-12","close":778.10},{"date":"2026-10-13","close":778.01},{"date":"2026-10-14","close":769.60},{"date":"2026-10-15","close":771.79},{"date":"2026-10-16","close":763.25},{"date":"2026-10-19","close":766.48},{"date":"2026-10-20","close":769.05},{"date":"2026-10-21","close":773.09},{"date":"2026-10-22","close":763.96},{"date":"2026-10-23","close":759.97},{"date":"2026-10-26","close":765.37},{"date":"2026-10-27","close":769.66},{"date":"2026-10-28","close":772.31},{"date":"2026-10-29","close":769.36},{"date":"2026-10-30","close":755.72},{"date":"2026-11-02","close":752.10},{"date":"2026-11-03","close":754.35},{"date":"2026-11-04","close":766.81},{"date":"2026-11-05","close":733.00},{"date":"2026-11-06","close":735.29},{"date":"2026-11-09","close":752.69},{"date":"2026-11-10","close":749.92},{"date":"2026-11-11","close":759.81},{"date":"2026-11-12","close":757.12},{"date":"2026-11-13","close":754.37},{"date":"2026-11-16","close":739.95},{"date":"2026-11-17","close":732.44},{"date":"2026-11-18","close":730.20},{"date":"2026-11-19","close":715.87},{"date":"2026-11-20","close":689.81},{"date":"2026-11-23","close":722.29},{"date":"2026-11-24","close":718.78},{"date":"2026-11-25","close":716.70},{"date":"2026-11-27","close":728.32},{"date":"2026-11-30","close":732.92}
 ]
 
 function fetchSPYHistory() {
@@ -5058,6 +5094,7 @@ function renderHome(m) {
   try { renderRiskLimitMeter(m) } catch(e) { console.error('[renderRiskLimitMeter]', e) }   // V13.9 個股風控額度計
   try { renderLeapsAvgCost(m) } catch(e) { console.error('[renderLeapsAvgCost]', e) }   // V13.91 QQQ LEAPS 承接均價
   try { renderVooEngine(m) } catch(e) { console.error('[renderVooEngine]', e) }   // V13.93 VOO 累積引擎
+  try { renderYearLedger(m) } catch(e) { console.error('[renderYearLedger]', e) }   // V13.94 雙年度帳本
   renderMonthlyResults()   // V13.74 首頁月度結果 accordion（取代持倉）
   buildMainChart(curAcct, curRange)
 }
@@ -5313,6 +5350,45 @@ function renderVooEngine(m) {
       '<span>累計導入權利金 $' + harv.toLocaleString() + '</span>' +
       '<span>再收 $' + needMore.toFixed(0) + ' 可買下一股</span>' +
     '</div>' +
+    '</div>'
+}
+
+// ── V13.94 雙年度帳本：本年度(新年歸零) + 文明以來(genesis累計)· 從 dailyEquity 即時派生·年界自動切換 ──
+function renderYearLedger(m) {
+  var el = document.getElementById('home-yearledger-section')
+  if (!el) return
+  var S = PORTFOLIO_STATE
+  var de = S && S.dailyEquity
+  if (!de || !de.length) { el.innerHTML = ''; return }
+  var sorted = de.slice().sort(function(a,b){ return a.date<b.date?-1:1 })
+  var cur = sorted[sorted.length-1]
+  var curTotal = cur.total
+  var gen = (S.civGenesis && S.civGenesis.portfolio) || sorted[0].total
+  var genDate = (S.civGenesis && S.civGenesis.date) || sorted[0].date
+  var curYear = String(new Date().getFullYear())
+  var baseline = null, baseDate = null
+  for (var i=0;i<sorted.length;i++){ if (sorted[i].date < curYear+'-01-01'){ baseline=sorted[i].total; baseDate=sorted[i].date } }
+  var firstYear = (baseline==null)
+  if (firstYear){ baseline=gen; baseDate=genDate }
+  var ytdRet=(curTotal/baseline-1)*100, genRet=(curTotal/gen-1)*100
+  var ytdGain=curTotal-baseline, genGain=curTotal-gen
+  function col(x){ return x>=0?'#00C896':'#FF4B5C' }
+  function sgn(x){ return x>=0?'+':'' }
+  function row(label, sub, ret, gain){
+    var c=col(ret)
+    return '<div style="display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-top:.5px solid rgba(255,255,255,0.05)">' +
+      '<div style="min-width:0"><div style="font-size:12px;color:#C8CEDC;font-weight:500">'+label+'</div>' +
+        '<div style="font-size:9px;color:#5A6278;margin-top:2px;line-height:1.4">'+sub+'</div></div>' +
+      '<div style="text-align:right;white-space:nowrap;padding-left:10px"><div style="font-size:17px;font-weight:700;color:'+c+'">'+sgn(ret)+ret.toFixed(2)+'%</div>' +
+        '<div style="font-size:9px;color:'+c+'">'+sgn(gain)+'$'+Math.round(gain).toLocaleString()+'</div></div>' +
+    '</div>'
+  }
+  el.innerHTML =
+    '<div class="sec">雙年度帳本 · 本年度 / 文明以來</div>' +
+    '<div class="card-sm" style="margin:0 16px 10px;padding:14px 16px;background:#141820;border-radius:12px;border:.5px solid rgba(188,140,255,0.18)">' +
+    '<div style="font-size:10px;color:#5A6278;margin-bottom:4px;line-height:1.5">每年 1/1 本年度自動歸零(以上一年末淨值為新起點)· 文明以來自 '+genDate+' 永久累計</div>' +
+    row('本年度 '+curYear+(firstYear?'（＝文明首年）':''), '起點 $'+Math.round(baseline).toLocaleString()+'('+baseDate+') → 現在 $'+Math.round(curTotal).toLocaleString(), ytdRet, ytdGain) +
+    row('文明以來', 'genesis $'+Math.round(gen).toLocaleString()+'('+genDate+') → 現在 $'+Math.round(curTotal).toLocaleString(), genRet, genGain) +
     '</div>'
 }
 
@@ -5913,22 +5989,34 @@ function deriveNegativeMonthProfile(S){
 //  BUY CALL/PUT（含 LEAPS）屬現金流出 → 不計入；股息/利息 trades[] 無資料 → null 不虛構
 //  每年 01/01 由系統時鐘自動歸零重計（year 動態,無硬編）；≠ Total Return ≠ 已實現 ≠ 稅務所得
 //  不改 trades / dailyEquity / NAV / Total Return / EV
-function deriveOverseasCashInflowYTD(S, year){
-  year = year || String(new Date().getFullYear())
-  function cpOf(t){ var s=((t.legs&&t.legs.join(' '))||t.cycleLabel||t.note||''); var m=s.match(/(\d+(?:\.\d+)?)\s*([CP])\b/); if(m)return m[2]; if(/call/i.test(s))return 'C'; if(/put/i.test(s))return 'P'; return null }
-  var o={ year:year, sellCall:0, sellPut:0, dividend:null, interest:null, other:0, unclassified:0, undated:0, undatedCount:0, total:0 }
+// V13.95 海外所得(淨) — 修正:平倉 Cycle 計「淨已實現損益」(反映虧損),未平倉 SELL 計「收到即計」;並區分本年度 / 文明以來
+function deriveOverseasCashInflowYTD(S){
+  var curYear = String(new Date().getFullYear())
+  var o = {
+    year: curYear,
+    y:  { realized:0, openPrem:0, rCount:0, oCount:0 },   // 本年度
+    all:{ realized:0, openPrem:0, rCount:0, oCount:0 },   // 文明以來(自 genesis 累計)
+    undated:0, undatedCount:0
+  }
   ;(S.trades||[]).forEach(function(t){
-    if(t.action!=='OPEN' || t.isUnderlying) return                       // 只看開倉；LEAPS(BUY)排除
-    if(typeof t.netCashflow!=='number' || t.netCashflow<=0) return       // credit>0 = SELL 收到權利金；BUY(<0)為流出不計
-    if(!t.tradeDate){ o.undated+=t.netCashflow; o.undatedCount++; return } // 開倉日待補 → 無法歸年,不進 YTD（不猜）
-    if((t.tradeDate).slice(0,4)!==year) return                           // 只計當年度
-    var cp=cpOf(t)
-    if(cp==='C') o.sellCall+=t.netCashflow
-    else if(cp==='P') o.sellPut+=t.netCashflow
-    else o.unclassified+=t.netCashflow                                   // 無法判斷 C/P → 其他現金流入（仍為已收現金）
+    if(t.isUnderlying) return                                              // LEAPS(BUY 底層)屬資本,非收租,排除
+    // ── 平倉 Cycle → 淨已實現損益(含虧損,可為負)──
+    if(t.action==='CLOSE' && typeof t.realizedPnl==='number'){
+      o.all.realized += t.realizedPnl; o.all.rCount++
+      if((t.tradeDate||'').slice(0,4)===curYear){ o.y.realized += t.realizedPnl; o.y.rCount++ }
+      return
+    }
+    // ── 未平倉 SELL(status open)→ 已收權利金(收到即計,尚未了結)──
+    if(t.action==='OPEN' && t.status==='open' && typeof t.netCashflow==='number' && t.netCashflow>0){
+      if(!t.tradeDate){ o.undated += t.netCashflow; o.undatedCount++; return }  // 開倉日待補,不歸年
+      o.all.openPrem += t.netCashflow; o.all.oCount++
+      if((t.tradeDate||'').slice(0,4)===curYear){ o.y.openPrem += t.netCashflow; o.y.oCount++ }
+    }
   })
-  ;['sellCall','sellPut','other','unclassified','undated'].forEach(function(k){ o[k]=_r2(o[k]) })
-  o.total=_r2(o.sellCall + o.sellPut + o.other + o.unclassified)         // 股息/利息 無資料(null) 不進合計
+  ;['realized','openPrem'].forEach(function(k){ o.y[k]=_r2(o.y[k]); o.all[k]=_r2(o.all[k]) })
+  o.undated=_r2(o.undated)
+  o.y.net=_r2(o.y.realized + o.y.openPrem)
+  o.all.net=_r2(o.all.realized + o.all.openPrem)
   return o
 }
 function _mrAutoEvents(S, mo){
@@ -7890,25 +7978,25 @@ function renderOverseasCashInflow(){
   var el=document.getElementById('home-overseas-cf'); if(!el) return
   var o=deriveOverseasCashInflowYTD(PORTFOLIO_STATE)
   function money(v){ return (v<0?'-$':'+$')+Math.abs(Math.round(v)).toLocaleString() }
-  function row(nm,v,noData){
-    var col=noData?'#5A6278':(v>=0?'#00C896':'#FF4B5C')
-    var val=noData?'—（無資料）':money(v)
-    return '<div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0"><span style="color:#9BA3B8">'+nm+'</span><span style="color:'+col+';font-weight:500">'+val+'</span></div>'
+  function col(v){ return v>=0?'#00C896':'#FF4B5C' }
+  function sub(label,v){ return '<div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0"><span style="color:#9BA3B8">'+label+'</span><span style="color:'+col(v)+';font-weight:500">'+money(v)+'</span></div>' }
+  function block(title, b, topBorder){
+    return '<div style="'+(topBorder?'border-top:.5px solid #1E2840;margin-top:9px;padding-top:9px':'')+'">'
+      +'<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px"><span style="font-size:12px;color:#C8D6E6;font-weight:600">'+title+'</span>'
+        +'<span style="font-size:18px;font-weight:700;color:'+col(b.net)+'">'+money(b.net)+'</span></div>'
+      +sub('　已實現(平倉淨損益)', b.realized)
+      +sub('　未平倉已收權利金', b.openPrem)
+      +'</div>'
   }
-  var head='<div style="font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#7EE787;margin:6px 0 2px">🌎 海外現金流入 YTD · '+o.year+'</div>'
-    +'<div style="font-size:9px;color:#F0A500;margin-bottom:7px">投資管理統計 · 非稅務申報口徑</div>'
-  var big='<div style="font-size:22px;font-weight:700;color:#00C896;line-height:1.1">'+money(o.total)+'</div>'
-    +'<div style="font-size:9px;color:#5A6278;margin-bottom:9px">01/01 → 今日 · '+o.year+' 年度累計（收到即計口徑）</div>'
-  var rows=row('SELL CALL 收到權利金',o.sellCall)
-    +row('SELL PUT 收到權利金',o.sellPut)
-    +row('股息',0,o.dividend==null)
-    +row('利息',0,o.interest==null)
-    +row('其他現金流入',_r2(o.other+o.unclassified))
-  var total='<div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0 2px;margin-top:2px;border-top:.5px solid #1E2840"><span style="color:#C8D6E6;font-weight:600">現金流入合計</span><span style="color:#00C896;font-weight:700">'+money(o.total)+'</span></div>'
-  var undated=o.undatedCount?'<div style="margin-top:7px;padding:6px 9px;border:.5px solid #3A3520;border-radius:8px;background:#14110A;font-size:10px;color:#C9A227;line-height:1.6">⚠ 未分類 · 待補開倉日：'+money(o.undated)+'（'+o.undatedCount+' 筆 SELL 已收權利金,因無交易日期無法歸年,未計入 '+o.year+' YTD）</div>':''
-  var note='<div style="font-size:9px;color:#7A8AA0;margin-top:8px;line-height:1.75">· 未平倉 SELL 權利金：已收到,因此計入。<br>· BUY CALL / BUY PUT：屬現金流出,不計入現金流入。<br>· 每年 01/01 自動歸零重新累計（不硬編年份）。</div>'
-  var sep='<div style="font-size:8px;color:#5A6278;margin-top:6px;line-height:1.6">現金流入 ≠ 總報酬(Total Return) ≠ 策略已實現(Strategy Attribution) ≠ 稅務申報所得 — 四者口徑不同,分開觀察不混用。</div>'
-  el.innerHTML=head+big+rows+total+undated+note+sep
+  var head='<div style="font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#7EE787;margin:6px 0 2px">🌎 海外所得(淨) · 本年度 '+o.year+' / 文明以來</div>'
+    +'<div style="font-size:9px;color:#F0A500;margin-bottom:9px">投資管理統計 · 非稅務申報口徑 · 已實現含平倉損益(可為負)</div>'
+  var y=block('本年度 '+o.year+'（01/01→今日）', o.y, false)
+  var a=block('文明以來（自 genesis 累計）', o.all, true)
+  var same=(Math.round(o.y.net)===Math.round(o.all.net))?'<div style="font-size:9px;color:#5A6278;margin-top:7px">※ '+o.year+' 為文明首年,本年度＝文明以來;2027/1/1 本年度自動歸零,文明以來續計。</div>':''
+  var undated=o.undatedCount?'<div style="margin-top:7px;padding:6px 9px;border:.5px solid #3A3520;border-radius:8px;background:#14110A;font-size:10px;color:#C9A227;line-height:1.6">⚠ 未分類 · 待補開倉日：'+money(o.undated)+'（'+o.undatedCount+' 筆 SELL 已收權利金,因無交易日期無法歸年）</div>':''
+  var note='<div style="font-size:9px;color:#7A8AA0;margin-top:8px;line-height:1.75">· 已實現 = 平倉 Cycle 的淨損益(反映 C11/C12 等虧損,可為負)。<br>· 未平倉已收 = SELL 已收到但尚未了結(收到即計)。<br>· BUY CALL / LEAPS 屬資本流出,不計入。每年 01/01 本年度自動歸零。</div>'
+  var sep='<div style="font-size:8px;color:#5A6278;margin-top:6px;line-height:1.6">海外所得(淨) ≠ 總報酬(Total Return) ≠ 稅務申報所得 — 口徑不同,分開觀察不混用。</div>'
+  el.innerHTML=head+y+a+same+undated+note+sep
 }
 function renderKPICards(m) {
   var S = PORTFOLIO_STATE
