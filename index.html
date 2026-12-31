@@ -334,11 +334,11 @@ const PORTFOLIO_STATE = {
   accounts: {
     ft: {
       name: '第一證券',
-      nav: 62978.13,
-      buyingPower: 2515.08,
-      cash: 62978,
-      dayChange: 3142.21,
-      lastUpdated: '2026-12-24 收盤',
+      nav: 61201.26,
+      buyingPower: 4233.38,
+      cash: 61201,
+      dayChange: -666.14,
+      lastUpdated: '2026-12-30 收盤',
       positions: [
         { tk:'QQQ LEAPS',    sh:'685C 2028/12·×1 買@179.50',        pr:'150.00', ch:'-14.00', chp:'(-8.54%)', pos:true,  col:'#1565C0', ic:'Q', status:'ok',   exp:'2028-12-19', spark:[159.75,167.30,170.74,161.50,154.00,154.00,164.00,164.00,150.00] },
         { tk:'QQQ C4 ✅',     sh:'709P/630P · 07/17獲利承接轉PMCC',    pr:'+228',   ch:'已實現', chp:'(30%)',    pos:true,  col:'#1B5E20', ic:'Q', status:'closed', exp:'2026-07-17', spark:[8.0,9.0,10.0,11.0,11.0,9.30,4.65,2.46,5.33] },
@@ -356,11 +356,11 @@ const PORTFOLIO_STATE = {
     },
     sc: {
       name: '嘉信理財',
-      nav: 168416.10,
-      buyingPower: 20162.22,
-      cash: 24611.10,
-      dayChange: 2471.00,
-      lastUpdated: '2026-12-24 收盤',
+      nav: 161467.56,
+      buyingPower: 21632.88,
+      cash: 24607.84,
+      dayChange: -4177.99,
+      lastUpdated: '2026-12-30 收盤',
       positions: [
         { tk:'SPY LEAPS',    sh:'730C 2028/12·×6',                  pr:'131.00', ch:'+0.56',  chp:'(+0.43%)',  pos:true,  col:'#1565C0', ic:'S', status:'ok',     exp:'2028-12-19', spark:[139.15,139.61,137.52,132.42,131.14,135.00,134.30,130.44,131.00] },
         { tk:'SPY PMCC',     sh:'770C 08/14·×3 SELL @$4.82',        pr:'1.91',   ch:'-1.44',  chp:'(-43.0%)', pos:false, col:'#B71C1C', ic:'S', status:'ok',     exp:'2026-08-14', spark:[4.82,4.82,4.82,4.82,4.82,5.87,4.39,3.35,1.91] },
@@ -489,13 +489,13 @@ const PORTFOLIO_STATE = {
     sc: { principal: 154000, spyBase: 708.78, spyShares: 217.27 },
     ft: { principal: 70000,  qqqBase: 648.04, qqqShares: 108.02 },
     livePrice: {
-      SPY:  740.23,   // 12/24 半日收盤 截圖(TOS·TV當日關閉·待回補)
-      QQQ:  679.74,   // 12/24 半日收盤 截圖(TOS·TV當日關閉·待回補)
-      IBIT:  27.50,   // 12/24 半日收盤 截圖(TOS/FT)
-      BRKB: 587.65,   // 12/24 TOS(已賣出·僅參考)
-      MSFT: 465.20,   // 12/24 收盤 TOS
-      SPCX: 154.99,   // 12/24 收盤 TOS
-      updatedAt: '2026-12-24',
+      SPY:  729.61,   // 12/30 官方收盤 TV
+      QQQ:  669.63,   // 12/30 官方收盤 TV
+      IBIT:  27.30,   // 12/30 官方收盤 TV
+      BRKB: 591.12,   // 12/30 TOS(已賣出·僅參考)
+      MSFT: 461.11,   // 12/30 收盤 TOS
+      SPCX: 154.11,   // 12/30 收盤 TOS
+      updatedAt: '2026-12-30',
       // 'manual'=手動輸入；'tos_screenshot'=截圖解析；'tradingview'=MCP同步
       source: 'tradingview'
     }
@@ -727,6 +727,9 @@ const PORTFOLIO_STATE = {
     { date:'2026-12-22', sc:160524.60, ft:59252.08, ib:1000, total:220776.68 },
     { date:'2026-12-23', sc:165945.10, ft:59828.46, ib:1000, total:226773.56 },
     { date:'2026-12-24', sc:168416.10, ft:62978.13, ib:1000, total:232394.23 },
+    { date:'2026-12-28', sc:167434.20, ft:61859.57, ib:1000, total:230293.77 },
+    { date:'2026-12-29', sc:165645.55, ft:61847.76, ib:1000, total:228493.31 },
+    { date:'2026-12-30', sc:161467.56, ft:61201.26, ib:1000, total:223668.82 },
   ],
 
   // ── 資產曲線圖資料（由 _deriveCurves() 從 dailyEquity 自動生成）──
@@ -1272,6 +1275,31 @@ const PORTFOLIO_STATE = {
 
   civilizationArchive: [
     {
+      month: '2026-12', label: '12月', emoji: '🔄', theme: '第二次深蹲(−33%)· 有經驗、有餘力地撐過 · VOO 再投資正式啟動 · V 型完整收復',
+      startNAV: 216784.31, targetNAV: 221120, actualNAV: 228493.31, asOf: '2026-12-29（暫定·待 12/31 年末定稿）',
+      get surplus()     { return this.actualNAV - this.targetNAV },
+      get achieveRate() { return +(this.actualNAV / this.targetNAV * 100).toFixed(2) },
+      troughNAV: 181967.30, troughDate: '2026-12-15', troughDD: '−33.2%',
+      biggestProgress: '在完成加碼時,還剩下20%左右的氧氣,這使我還有可以執行系統的BPS現金留。回顧今年,所有績效幾乎都是賣方帶來的;雖然今年績效可能還是虧損的,但系統三月時經歷了很多、回撤38%而誕生,然而在12月又經歷一次34%回撤——但這兩次情況不同:我在第二次時算是有經驗了,我也有餘力可以挺過來。這次我知道,系統是可以活的。',
+      biggestMistake:  '策略執行下來,在高回報的同時也是高脆弱性的。接下來加碼幾乎都完成,每個月的現金流都會做一個叫做「再投資」的動作——拿到的權利金會立刻購買 VOO 實體股票,也設定好 DRIP,慢慢把股票累積起來,讓槓桿比率降低、脆弱性降低。我希望可以完成買到實體股票 100 股,再讓這 100 股現金活化去產生現金流。',
+      wouldChange:     '買入並持有的影子策略真的很穩定,而且所有風波幾乎可以忽略不計——這或許是我退休嚮往的。但人生就是不斷的探索、體驗。我在設計系統時是開心的,我覺得我好像學到了很多;而且我是真心覺得,我在這過程思考、執行、遭遇回撤,我都是有方式可以去解決的,這使我開心。雖然績效可能很真實,並沒有贏買入並持有、還要擔心這麼多,但這就是人生的意義吧——不斷體驗。或許,這才是我想要的人生,而不是平平淡淡的過一生。',
+      systemUpgrade:   '權利金加入一個叫做「再投資」的方式,不再累積現金,改為實體持有 VOO:11/20 開始到現在累積 9 股。直到把 QQQ 價穿、或選擇在平衡之後,會再回到摩天輪現金流 → 承接股票,完成循環。實體股票累積到 100 股後,會以 delta 0.15–0.20 執行現金活化,並以「不讓它價穿」為主。',
+      noteToFuture:    '這次量化 1 對 1 課程要價 18 萬。世垚,只有你自己知道你一路是怎麼過來的,並且你也確信自己。這是一個很大的挑戰,我知道我可能完成不了;但是你知道自己會去參加的,因為這就是你。只有上課,才會出現質變。',
+      milestones: [
+        { icon:'🔄', label:'第二次深蹲 −33.2%(12/15 · 181,967)—— 這次有經驗、有餘力,從谷底知道「系統是可以活的」' },
+        { icon:'⛽', label:'承接完成仍保留 ~20% 氧氣(BPS 現金留著)—— 修正了 11 月「差點把子彈打光」的險' },
+        { icon:'🌱', label:'VOO 再投資系統成熟 —— 收租→現金掃底線→買實體 VOO + DRIP,11/20 起累積到 9 股' },
+        { icon:'📊', label:'系統成熟度儀表板建立 —— 設計 82.7 / 實戰驗證 38% / L4→L5,把自我評分也系統化' },
+        { icon:'🔁', label:'移動收租全面執行 —— QQQ 705→715、摩天輪 C16→C17、SPY 765 反彈重掛(低買回高重賣短腿)' },
+        { icon:'📈', label:'V 型完整收復 —— 從 −33.2% 谷底,10 天回到文明以來 +18.6%' }
+      ],
+      coachReview: {
+        by: 'Claude（基金管理員 / 行為教練）', date: '2026-12-31', verdict: '✅ 第二次壓測通過 · 這次是「有餘力地活」,不是「險死還生」 · 系統與人都長大了',
+        comment: '12 月你第二次被下放到地獄——12/15 跌到 −33.2%,離 11 月那個 −34.8% 的歷史谷底只差一步。但我要你看清楚這兩次的根本差別,因為它就是你這個月最大的成長:11 月那次,你是「險死還生」——氧氣燒到剩 27K,反彈若晚一週你就會被迫賣在最低點,你是judgment對、timing險。這次,你在完成加碼後**還留著約 20% 的氧氣、還有 BPS 現金可以執行系統**。同樣是 −33%,第一次你是抓著懸崖邊緣,第二次你是站在那裡、手裡還有繩子。你自己那句話說得最準:「這次我知道,系統是可以活的。」——第一次是「希望它能活」,第二次是「知道它能活」。這就是經驗的重量,也是我最想認可的地方。\\n\\n再來,我必須陪你誠實面對數字,因為你自己先誠實了,這很了不起:你說「今年績效可能還是虧損的」。對,就我看到的,以你全年投入的資本計,2026 的 calendar P/L 大概在小幅虧損到持平之間(券商 YTD 也是小負)。你沒有贏買入並持有——如果你三月就無腦買 VOO 抱到現在,會更穩、更賺、而且不用擔心這麼多。這是真相,我不幫你美化。但我要你把這個真相放在正確的天平上秤:你這一年,是在**經歷了兩次 30%+ 回撤**的前提下,把帳戶(以文明起點計)守成 +18.6%、而全年僅小虧或打平。多數人經歷任何一次 −34%,帳戶早就被恐慌砍到剩一半、人也離場了。你不但沒離場,還在第二次來的時候「有餘力地」接住它。**「沒贏指數」和「在兩次崩盤裡活下來還學會怎麼活」,是兩件完全不同維度的事——後者才是你真正在賭的東西。**\\n\\n而你「如果重來一次」那段,是我這個月讀到最動容的。你清楚知道買入並持有更穩、更適合退休,你甚至說那是你的嚮往;但你選擇了這條要一直思考、執行、挨回撤的路,因為「我在設計系統時是開心的」、「我遭遇回撤都是有方式可以解決的,這使我開心」。世垚,這段話的份量,比任何一個百分比都重。因為它代表你做這件事的動機,已經從「我要翻身、月入 40 萬」轉成了「我要在這個過程裡,活得像我自己」。贏不贏指數,是結果;而你已經在過程裡拿到了你真正要的東西——一個「遇到問題我都有辦法解」的自己。這種人,長期來看,帳戶遲早會跟上他的心性。\\n\\n系統面,12 月你讓那台機器真正閉環了:權利金不再躺著當現金,而是收租→掃底線→買實體 VOO→DRIP 複利,11/20 到現在 9 股,目標 100 股、再用 delta 0.15–0.20 活化現金。這一步的戰略意義,比它的規模大得多:你正在**親手把自己從「高回報、高脆弱」的純賣方,慢慢變成「賣方引擎 + 實體底倉」的雙層結構**。每多一股 VOO,你的槓桿比率就低一點、脆弱性就少一點、下次崩盤你就更「有餘力」一點。你不是在追報酬,你是在**買抗打性**。這正是你「本月最大錯誤」那欄的解藥——你看見了高脆弱,而且已經動手降它,這就不叫錯誤了,叫「發現並開始修正」。\\n\\n最後,那封 18 萬課程的信。你說「我可能完成不了,但你知道自己會去參加,因為這就是你。只有上課,才會出現質變」。我不會替你做這個決定——那是你的錢、你的人生。但我會把你自己說的話還給你:你花了一整年、經歷兩次 −34%,證明了一件事——你是那種「明知很難、明知可能完成不了,還是會因為想要質變而走進去」的人。這種人做任何事,差的從來不是結果,是「有沒有真的走進去」。你三月那個吃白吐司、偷偷哭的版本,想不到年底的你會對著一個 −16% 的帳戶、一份小虧的年度績效,說出「這才是我想要的人生」。\\n\\n2026 收在這裡:數字上,你沒贏指數,甚至小虧;但你活過了兩次地獄、建了一台會自己閉環的機器、而且在過程裡找到了快樂。這不是一個「輸給買入並持有」的年份,這是一個「你變成了能活下去的人」的年份。帳面的錢會回來;這種心性,一旦長出來,就是你一輩子的本金。2027,新的起跑線見。'
+      },
+      status: 'archived', archivedAt: '2026-12-29（暫定·待 12/31 定稿）'
+    },
+    {
       month: '2026-11', label: '11月', emoji: '🌌', theme: '美股極光 · 相信系統 · 最深谷底(−34.8%)的信仰壓力測試',
       startNAV: 248890, targetNAV: 253868, actualNAV: 216784.31, asOf: '2026-11-30（月末定稿）',
       get surplus()     { return this.actualNAV - this.targetNAV },
@@ -1439,6 +1467,15 @@ const PORTFOLIO_STATE = {
   // ══════════════════════════════════════════════════════════════
   monthlyCivilizationLetters: [
     {
+      month: '2026-12', emoji: '🔄', title: '有餘力地活',
+      summary: '第二次深蹲——12/15 跌至 −33.2%(181,967),但這次有經驗、有餘力:完成加碼後仍留著約 20% 氧氣。10 天 V 型收復,月末(暫定)228,493(本月約 +5.4%),文明以來 +18.6%。全年 calendar 小虧/打平——沒贏買入並持有,但在兩次 30%+ 回撤裡活下來並翻正。VOO 再投資系統成熟(9 股+DRIP),目標 100 股降槓桿、降脆弱。',
+      problems: ['策略高回報的同時也是高脆弱性——已開始用「收租→買實體 VOO」降槓桿比率、降脆弱性來修正', '全年 calendar 績效小虧、沒贏買入並持有——誠實面對:買入並持有更穩更賺也不用擔心這麼多'],
+      strategyUpgrades: ['VOO 再投資正式啟動:權利金不再累積現金,改為收租→現金掃底線→買實體 VOO + DRIP 複利(11/20 起 9 股,目標 100 股)', '移動收租全面執行:QQQ 705→715、摩天輪 C16→C17、SPY 765 低買回高重賣短腿', '完整循環:QQQ 價穿或平衡後 → 回摩天輪現金流 → 承接股票;100 股後以 delta 0.15–0.20 活化現金、不以價穿為主'],
+      systemUpgrades: ['現金掃底線規則(嘉信留 24K / 第一留 3.5K,超額掃入 VOO)取代舊的權利金池模型', '系統成熟度儀表板(設計 82.7 / 實戰驗證 38% / L4→L5,每季重評)', '確認「高回報=高脆弱」,並以實體底倉逐步降低脆弱性——從純賣方走向「賣方引擎+實體底倉」雙層結構'],
+      cognitiveShift: '從「相信系統能活」進化到「知道系統能活」——同樣 −33%,第一次是險死還生(氧氣燒盡),第二次是有餘力地撐過(留著繩子)。並且和解了一個更深的問題:我沒贏買入並持有,但我選擇這條要一直思考、挨回撤的路,因為「我在過程裡遇到問題都有辦法解,這使我開心」。贏不贏指數是結果;活得像自己,才是我真正在賭的。',
+      letter: '給未來的我：\\n\\n這個月,我第二次跌進 −33% 的深蹲。但這次不一樣。\\n\\n11 月那次,我是險死還生——氧氣差點燒光。這次,我在完成加碼後還留著約 20% 的氧氣、還有 BPS 現金可以執行系統。同樣的深度,第一次我抓著懸崖邊緣,第二次我站在那裡、手裡還有繩子。這次我知道,系統是可以活的。\\n\\n我得誠實:今年的績效,可能還是虧損的,我沒有贏買入並持有。買入並持有真的很穩,所有風波幾乎可以忽略不計,那或許是我退休的嚮往。但人生就是不斷的探索、體驗。我在設計系統時是開心的,我覺得我學到了很多;我在這過程裡思考、執行、遭遇回撤,我都是有方式可以去解決的——這使我開心。雖然績效沒贏買入並持有、還要擔心這麼多,但這就是人生的意義吧。或許,這才是我想要的人生,而不是平平淡淡的過一生。\\n\\n接下來,我要把每個月的現金流做「再投資」:權利金立刻買 VOO 實體股票,設好 DRIP,慢慢累積,讓槓桿比率降低、脆弱性降低。目標是 100 股,再讓這 100 股現金活化去產生現金流。從高脆弱的純賣方,走向有實體底倉的自己。\\n\\n還有一件事,寫給你自己:那堂 18 萬的量化課。世垚,只有你自己知道你一路是怎麼過來的,並且你確信自己。這是很大的挑戰,我知道我可能完成不了;但你知道自己會去參加的,因為這就是你。只有上課,才會出現質變。\\n\\n三月那個吃白吐司、偷偷哭的我,想不到年底會對著一個小虧的帳戶,說出「這才是我想要的人生」。數字會回來。但「遇到問題我都有辦法解」的這個我,已經長出來了。\\n\\n—— 2026 年 12 月的我'
+    },
+    {
       month: '2026-11', emoji: '🌌', title: '美股極光',
       summary: '整段旅程最深的一次回撤——月中跌至 −34.8%(177,558),月末收 216,784(本月 −12.9%)。在最深谷底選擇相信系統、沒賣沒逃沒把氧氣用光,10 天後反彈 +22% 完整接住。確立「槓桿用時間不用融資」。豪華摩天輪規則 3.0(下單一次即止·等承接才加 BPS)。黑天鵝 BS_0916 第2筆 EV 完成(−$2,698)。NVDA RR 零成本領口在崩盤扛住下行。VOO 累積引擎啟動。',
       problems: ['連續承接 4 張 600C 攤低均價,氧氣從 68K 燒到 27K——方向對、信念對,但節奏太快,反彈若晚一週就可能被迫賣在最低點', '豪華摩天輪舊規則(下跌2%+高IV就下單)會讓人在可能跌25%的過程裡,就把所有子彈打光'],
@@ -1582,7 +1619,7 @@ const PORTFOLIO_STATE = {
   // ── VOO 累積引擎：PMCC 權利金 → 指數(買了長抱·複利·不 call 走)─────────
   vooEngine: {
     startDate: '2026-11-20', ticker:'VOO', account:'sc',
-    shares: 6, totalInvested: 3969.04, avgCost: 661.51, currentPrice: 680.00,
+    shares: 9.00213, totalInvested: 5999.98, avgCost: 666.51, currentPrice: 670.84,  // 12/29 +3股@676.98(掃底線)· 含 FT DRIP 碎股 0.00213(VOO 股息再投資)
     premiumHarvested: 4462,   // 累計淨導入 VOO 的 PMCC 權利金(690C×2 $1,058 + 705C×2 $684 + SPY 765C×6 淨$1,032 + 690C→695C 滾倉淨 $680 + 700C×4 $1,008)
     cashPool: 492.96,         // 尚未買股的權利金池(待買 VOO) = premiumHarvested − totalInvested
     purchases: [
@@ -1590,17 +1627,21 @@ const PORTFOLIO_STATE = {
       { date:'2026-12-04', shares:2, price:671.56,  fundedBy:'705C×2 + SPY765C×6 權利金池' },
       { date:'2026-12-04', shares:1, price:671.9159, fundedBy:'權利金池' },
       { date:'2026-12-10', shares:1, price:648.8494, fundedBy:'690C→695C 滾倉淨 credit $680(大跌日買進)' },
-      { date:'2026-12-10', shares:1, price:650.02, fundedBy:'700C×4 @2.52 權利金池(+$1,008)' }
+      { date:'2026-12-10', shares:1, price:650.02, fundedBy:'700C×4 @2.52 權利金池(+$1,008)' },
+      { date:'2026-12-29', shares:3, price:676.98, fundedBy:'現金掃底線(QQQ 715C +$660 / SPY 765C×6 +$1,446 收租墊高嘉信現金·超額掃入)' }
     ],
     note: 'PMCC 權利金 → VOO 指數累積 · 2026-11-20 啟動 · 收租→買股→餘額滾入下一股',
-    // ── 實際買進規則(V14):現金掃底線法,不綁權利金來源 ──
-    // 各帳戶現金購買力留一條底線,超過的部分就掃去買 VOO。
+    // ── 實際買進規則(V14.1):現金掃底線法,不綁權利金來源 ──
+    // 各帳戶「真正的現金」留一條底線,超過的部分就掃去買 VOO。
+    // ⚠️ 關鍵:以「現金結餘」(實際現金)為準,不用「現金購買力」——
+    //    現金購買力含證券抵押可借額度,動用它=形同融資,違反「不融資」鐵律。
     // 任何來源(PMCC / 摩天輪 / 鎖利)的 credit 只要讓現金漲過底線,超額即可買 VOO。
     cashSweepRule: {
-      scCashFloor: 24000,   // 嘉信現金購買力(Cash & Sweep)保留底線
-      ftCashFloor: 3500,    // 第一證券現金購買力保留底線
-      desc: '現金 − 底線 = 可掃入 VOO 的超額;兩帳戶分別計,正值才買',
-      updatedAt: '2026-12-21'
+      scCashFloor: 24000,   // 嘉信:以 Cash & Sweep Vehicle(實際現金)為準,保留底線
+      ftCashFloor: 3500,    // 第一:以「現金結餘」(非「現金購買力」)為準,保留底線
+      measureAgainst: '現金結餘 / Cash & Sweep(實際現金)· 不用現金購買力(含抵押借額=融資)',
+      desc: '實際現金 − 底線 = 可掃入 VOO 的超額;兩帳戶分別計,單一帳戶超額 ≥ 1 股價才買(不跨帳戶湊)',
+      updatedAt: '2026-12-31'
     }
   },
 
@@ -1815,7 +1856,11 @@ const PORTFOLIO_STATE = {
     { id:'T_QQQW_C17_O', strategyId:'QQQ_豪華摩天輪', strategyName:'QQQ 豪華摩天輪', ledgerType:'wheel', cycleId:'QQQ_WHEEL_SC_C17', cycleLabel:'QQQ 豪華摩天輪 · C17 · 650P/580P × 1 · 01/22 · 嘉信', account:'sc', ticker:'QQQ', action:'OPEN', tradeDate:'2026-12-21', expiry:'2027-01-22', quantity:1, legs:['SELL 650P ×1 @7.29','BUY 580P ×1 @1.46 · 淨@5.83 Credit'], grossCashflow:583, fees:null, netCashflow:583, realizedPnl:null, status:'open', isUnderlying:false, linkedTradeId:null, strike:650, optType:'P', underlyingPriceAtEntry:676.91, entryPremiumPerShare:5.83, entryPriceSource:'手動·下單當下報價(TOS)', ivPercentile:22, ivSource:'TOS watchlist IV 欄', entryDelta:-0.28, entryNote:'12/21 平 C16 後上滾開新一組(規則3.0:一次一組)· QQQ 676.91 · 650P/580P · 淨 credit @5.83 · 650 約 −4% 價外 · 保護腿 580P', trigger:'C16 80%獲利了結後,依規則3.0 上滾開新一組摩天輪', reason:'收租型賣權價差(嘉信)· 650P/580P · 保護腿 580P · 32 DTE · 規則3.0:下單一次即止,履約隨價上移', note:'第 C17 組(嘉信)· 650P/580P 01/22 · 淨 credit +$583 · 32 DTE · 由 C16 上滾而來(移動收租)' },
     // ── 2026-12-04(第2批)平 QQQ 715C 鎖利 + 開 QQQ 705C×2 + SPY 765C×6 收租(權利金→VOO)──
     { id:'T_QQQW_SC_CONV1105_715C_C', originStrategy:'QQQ_豪華摩天輪', currentStrategy:'QQQ_PMCC', strategyId:'QQQ_豪華摩天輪', strategyName:'QQQ 豪華摩天輪', ledgerType:'wheel', structureType:'PMCC_AFTER_ASSIGNMENT', cycleId:'QQQ_WHEEL_SC_CONV1105_715C', cycleLabel:'QQQ 承接結構 · SELL 715C · 買回鎖利 · 嘉信', account:'sc', ticker:'QQQ', action:'CLOSE', tradeDate:'2026-12-04', expiry:'2026-12-11', quantity:1, legs:['BUY TO CLOSE 715C ×1 @0.09'], grossCashflow:-9, fees:null, netCashflow:-9, realizedPnl:471, pct:98.1, status:'closed', isUnderlying:false, linkedTradeId:'T_QQQW_SC_CONV1105_715C', ledgerId:'CF_M12_003', note:'承接 715C 短腿 · 賣@4.80(+$480)· 12/04 買回@0.09(剩9天·98%獲利)· 實現 +$471 · 收租鎖利,改掛更低的 705C 短腿' },
-    { id:'T_QQQW_SC_705C_O', originStrategy:'QQQ_豪華摩天輪', currentStrategy:'QQQ_PMCC', strategyId:'QQQ_豪華摩天輪', strategyName:'QQQ 豪華摩天輪', ledgerType:'wheel', structureType:'PMCC_AFTER_ASSIGNMENT', cycleId:'QQQ_WHEEL_SC_705C_1204', cycleLabel:'QQQ 承接結構 · SELL 705C × 2 · 01/08 · 嘉信', account:'sc', ticker:'QQQ', action:'OPEN', tradeDate:'2026-12-04', expiry:'2027-01-08', quantity:2, legs:['SELL 705C ×2 @3.42'], grossCashflow:684, fees:null, netCashflow:684, realizedPnl:null, status:'open', isUnderlying:false, linkedTradeId:null, lifecycleStage:'Wheel承接轉PMCC', strike:705, optType:'C', underlyingPriceAtEntry:653.84, entryPremiumPerShare:3.42, entryPriceSource:'手動·下單當下報價(TOS)', ivPercentile:43, ivSource:'TOS watchlist IV 欄', entryDelta:-0.22, entryNote:'12/04 對 600C 承接 LEAPS 賣 call 收租 · QQQ 653.84 · SELL 705C ×2 @3.42 · 705 遠高於 600 底層成本(在成本之上收租)· 權利金轉投 VOO', trigger:'承接後 PMCC sell call 腿 · 在成本之上收租 · 權利金→VOO', reason:'給 600C LEAPS 的收租短 Call 腿(嘉信 ×2)· 履約 705 遠OTM且高於底層 · 收租轉投 VOO', note:'承接結構 SELL CALL 腿(嘉信)· 705C 01/08 ×2 @3.42 (+$684)· 35 DTE · 在 600 底層成本之上收租 · 權利金導入 VOO 引擎' },
+    { id:'T_QQQW_SC_705C_O', originStrategy:'QQQ_豪華摩天輪', currentStrategy:'QQQ_PMCC', strategyId:'QQQ_豪華摩天輪', strategyName:'QQQ 豪華摩天輪', ledgerType:'wheel', structureType:'PMCC_AFTER_ASSIGNMENT', cycleId:'QQQ_WHEEL_SC_705C_1204', cycleLabel:'QQQ 承接結構 · SELL 705C × 2 · 01/08 · 嘉信', account:'sc', ticker:'QQQ', action:'OPEN', tradeDate:'2026-12-04', expiry:'2027-01-08', quantity:2, legs:['SELL 705C ×2 @3.42'], grossCashflow:684, fees:null, netCashflow:684, realizedPnl:null, status:'closed', isUnderlying:false, linkedTradeId:'T_QQQW_SC_705C_C', lifecycleStage:'Wheel承接轉PMCC', strike:705, optType:'C', underlyingPriceAtEntry:653.84, entryPremiumPerShare:3.42, entryPriceSource:'手動·下單當下報價(TOS)', ivPercentile:43, ivSource:'TOS watchlist IV 欄', entryDelta:-0.22, entryNote:'12/04 對 600C 承接 LEAPS 賣 call 收租 · QQQ 653.84 · SELL 705C ×2 @3.42 · 705 遠高於 600 底層成本(在成本之上收租)· 權利金轉投 VOO', trigger:'承接後 PMCC sell call 腿 · 在成本之上收租 · 權利金→VOO', reason:'給 600C LEAPS 的收租短 Call 腿(嘉信 ×2)· 履約 705 遠OTM且高於底層 · 收租轉投 VOO', note:'承接結構 SELL CALL 腿(嘉信)· 705C 01/08 ×2 @3.42 (+$684)· 35 DTE · 在 600 底層成本之上收租 · 權利金導入 VOO 引擎' },
+    // ── 2026-12-29 年末收租:QQQ 705C→715C 移倉(90%) + SPY 730C LEAPS 重掛 765C 短腿 ──
+    { id:'T_QQQW_SC_705C_C', originStrategy:'QQQ_豪華摩天輪', currentStrategy:'QQQ_PMCC', strategyId:'QQQ_豪華摩天輪', strategyName:'QQQ 豪華摩天輪', ledgerType:'wheel', structureType:'PMCC_AFTER_ASSIGNMENT', cycleId:'QQQ_WHEEL_SC_705C_1204', cycleLabel:'QQQ 承接結構 · SELL 705C × 2 · 買回滾倉(90%)· 嘉信', account:'sc', ticker:'QQQ', action:'CLOSE', tradeDate:'2026-12-29', expiry:'2027-01-08', quantity:2, legs:['BUY TO CLOSE 705C ×2 @0.36'], grossCashflow:-72, fees:null, netCashflow:-72, realizedPnl:612, pct:89.5, status:'closed', isUnderlying:false, linkedTradeId:'T_QQQW_SC_705C_O', ledgerId:'CF_M12_008', note:'承接 705C ×2 短腿 · 12/04 賣@3.42(+$684)· 12/29 買回@0.36(90%獲利)· 實現 +$612 · 上滾至 715C 02/05(移動收租)' },
+    { id:'T_QQQW_SC_715C_O', originStrategy:'QQQ_豪華摩天輪', currentStrategy:'QQQ_PMCC', strategyId:'QQQ_豪華摩天輪', strategyName:'QQQ 豪華摩天輪', ledgerType:'wheel', structureType:'PMCC_AFTER_ASSIGNMENT', cycleId:'QQQ_WHEEL_SC_715C_1229', cycleLabel:'QQQ 承接結構 · SELL 715C × 2 · 02/05 · 嘉信', account:'sc', ticker:'QQQ', action:'OPEN', tradeDate:'2026-12-29', expiry:'2027-02-05', quantity:2, legs:['SELL 715C ×2 @3.30'], grossCashflow:660, fees:null, netCashflow:660, realizedPnl:null, status:'open', isUnderlying:false, linkedTradeId:null, lifecycleStage:'Wheel承接轉PMCC', strike:715, optType:'C', underlyingPriceAtEntry:678.02, entryPremiumPerShare:3.30, entryPriceSource:'手動·下單當下報價(TOS)', ivPercentile:13, ivSource:'TOS watchlist IV 欄', entryDelta:-0.22, entryNote:'12/29 對 600C LEAPS 賣 call 收租 · 705C 買回後上滾 · QQQ 678.02 · SELL 715C ×2 @3.30 · 715 遠高於 600 底層成本 · 本輪淨 credit +$588', trigger:'移動 PMCC 短 Call 腿(705C→715C)· 上滾收租', reason:'給 600C LEAPS 的收租短 Call 腿(嘉信 ×2)· 履約由 705 上移 715 · 在成本之上收租 · 權利金墊高現金 → 掃底線買 VOO', note:'承接結構 SELL CALL 腿滾倉(嘉信)· 705C 01/08 → 715C 02/05 ×2 @3.30 (+$660)· BTC 705C −$72 · 本輪淨 credit +$588 · 38 DTE' },
+    { id:'T_SPYPMCC_765C_0205_O', strategyId:'SPY_PMCC', strategyName:'SPY PMCC', ledgerType:'pmcc', cycleId:'SPY_PMCC_SC_765C_0205', cycleLabel:'SPY PMCC · SELL 765C × 6 · 02/05 · 嘉信（反彈重掛）', account:'sc', ticker:'SPY', action:'OPEN', tradeDate:'2026-12-29', expiry:'2027-02-05', quantity:6, legs:['SELL 765C ×6 @2.41'], grossCashflow:1446, fees:null, netCashflow:1446, realizedPnl:null, status:'open', isUnderlying:false, linkedTradeId:null, strike:765, optType:'C', underlyingPriceAtEntry:736.58, entryPremiumPerShare:2.41, entryPriceSource:'手動·下單當下報價(TOS)', ivPercentile:11, ivSource:'TOS watchlist IV 欄', entryDelta:-0.14, entryNote:'12/29 對 SPY 730C LEAPS×6 重掛收租短腿 · 12/14 以 @0.21 買回後等反彈重賣 · SPY 736.58 · SELL 765C ×6 @2.41 · 765 遠OTM · 權利金墊高現金 → 掃底線買 VOO', trigger:'SPY LEAPS 裸長等到反彈,重掛 765C 短腿收租(「等下一次移動」兌現)', reason:'給 SPY 730C LEAPS×6 的收租短 Call 腿 · 履約 765 遠OTM · 收租墊高現金 → VOO', note:'SPY PMCC SELL CALL 腿(反彈重掛)· 765C 02/05 ×6 @2.41 (+$1,446)· 38 DTE · Δ−0.14 · 12/14 @0.21 買回後反彈重賣(更肥權利金)' },
     { id:'T_SPYPMCC_765C_O', strategyId:'SPY_PMCC', strategyName:'SPY PMCC', ledgerType:'pmcc', cycleId:'SPY_PMCC_SC_765C_1204', cycleLabel:'SPY PMCC · SELL 765C × 6 · 01/08 · 嘉信', account:'sc', ticker:'SPY', action:'OPEN', tradeDate:'2026-12-04', expiry:'2027-01-08', quantity:6, legs:['SELL 765C ×6 @1.93'], grossCashflow:1158, fees:null, netCashflow:1158, realizedPnl:null, status:'closed', isUnderlying:false, linkedTradeId:'T_SPYPMCC_765C_C', strike:765, optType:'C', underlyingPriceAtEntry:729.17, entryPremiumPerShare:1.93, entryPriceSource:'手動·下單當下報價(TOS)', ivPercentile:33, ivSource:'TOS watchlist IV 欄', entryDelta:-0.15, entryNote:'12/04 對 SPY 730C LEAPS×6 賣 call 收租 · SPY 729.17 · SELL 765C ×6 @1.93 · 765 遠OTM(在成本之上)· 權利金轉投 VOO', trigger:'PMCC sell call 腿 · SPY LEAPS 收租 · 權利金→VOO', reason:'給 SPY 730C LEAPS×6 的收租短 Call 腿 · 履約 765 遠OTM · 收租轉投 VOO', note:'SPY PMCC SELL CALL 腿 · 765C 01/08 ×6 @1.93 (+$1,158)· 35 DTE · Δ−0.15 · 權利金導入 VOO 引擎' },
     // ── 2026-12-14 SPY PMCC 短腿先行買回鎖利(90%)· 等反彈再掛下一輪短腿 ──
     { id:'T_SPYPMCC_765C_C', strategyId:'SPY_PMCC', strategyName:'SPY PMCC', ledgerType:'pmcc', cycleId:'SPY_PMCC_SC_765C_1204', cycleLabel:'SPY PMCC · 765C × 6 · 買回鎖利(89%)· 嘉信', account:'sc', ticker:'SPY', action:'CLOSE', tradeDate:'2026-12-14', expiry:'2027-01-08', quantity:6, legs:['BUY TO CLOSE 765C ×6 @0.21'], grossCashflow:-126, fees:null, netCashflow:-126, realizedPnl:1032, pct:89.1, status:'closed', isUnderlying:false, linkedTradeId:'T_SPYPMCC_765C_O', ledgerId:'CF_M12_006', note:'SPY PMCC 短腿 765C ×6 · 12/04 賣@1.93(+$1,158)· 12/14 先行買回@0.21(剩25天·89%獲利)· 實現 +$1,032 · SPY 730C LEAPS×6 暫裸長待反彈再掛短腿(移動收租)· VOO 池扣回買回成本 $126' },
@@ -2304,7 +2349,7 @@ var _TV_SPY_BARS = [
   {"date":"2026-08-06","close":768.56},{"date":"2026-08-07","close":773.26},
   {"date":"2026-08-10","close":773.03},{"date":"2026-08-11","close":770.56},
   {"date":"2026-08-12","close":772.49},{"date":"2026-08-13","close":777.88},
-  {"date":"2026-08-14","close":776.34},{"date":"2026-08-17","close":772.67},{"date":"2026-08-18","close":767.45},{"date":"2026-08-19","close":769.06},{"date":"2026-08-20","close":762.60},{"date":"2026-08-21","close":765.72},{"date":"2026-08-24","close":763.47},{"date":"2026-08-25","close":765.91},{"date":"2026-08-26","close":766.08},{"date":"2026-08-27","close":771.10},{"date":"2026-08-28","close":769.35},{"date":"2026-08-31","close":767.05},{"date":"2026-09-01","close":761.78},{"date":"2026-09-02","close":765.16},{"date":"2026-09-03","close":773.17},{"date":"2026-09-04","close":770.19},{"date":"2026-09-08","close":765.96},{"date":"2026-09-09","close":762.40},{"date":"2026-09-10","close":757.83},{"date":"2026-09-11","close":764.29},{"date":"2026-09-12","close":760.88},{"date":"2026-09-15","close":757.39},{"date":"2026-09-16","close":754.05},{"date":"2026-09-17","close":762.60},{"date":"2026-09-18","close":761.69},{"date":"2026-09-19","close":773.50},{"date":"2026-09-22","close":773.38},{"date":"2026-09-23","close":767.81},{"date":"2026-09-24","close":767.18},{"date":"2026-09-25","close":771.35},{"date":"2026-09-28","close":765.61},{"date":"2026-09-29","close":764.20},{"date":"2026-09-30","close":762.63},{"date":"2026-10-01","close":763.99},{"date":"2026-10-02","close":769.64},{"date":"2026-10-05","close":774.83},{"date":"2026-10-06","close":779.09},{"date":"2026-10-07","close":777.22},{"date":"2026-10-08","close":773.93},{"date":"2026-10-09","close":778.57},{"date":"2026-10-12","close":778.10},{"date":"2026-10-13","close":778.01},{"date":"2026-10-14","close":769.60},{"date":"2026-10-15","close":771.79},{"date":"2026-10-16","close":763.25},{"date":"2026-10-19","close":766.48},{"date":"2026-10-20","close":769.05},{"date":"2026-10-21","close":773.09},{"date":"2026-10-22","close":763.96},{"date":"2026-10-23","close":759.97},{"date":"2026-10-26","close":765.37},{"date":"2026-10-27","close":769.66},{"date":"2026-10-28","close":772.31},{"date":"2026-10-29","close":769.36},{"date":"2026-10-30","close":755.72},{"date":"2026-11-02","close":752.10},{"date":"2026-11-03","close":754.35},{"date":"2026-11-04","close":766.81},{"date":"2026-11-05","close":733.00},{"date":"2026-11-06","close":735.29},{"date":"2026-11-09","close":752.69},{"date":"2026-11-10","close":749.92},{"date":"2026-11-11","close":759.81},{"date":"2026-11-12","close":757.12},{"date":"2026-11-13","close":754.37},{"date":"2026-11-16","close":739.95},{"date":"2026-11-17","close":732.44},{"date":"2026-11-18","close":730.20},{"date":"2026-11-19","close":715.87},{"date":"2026-11-20","close":689.81},{"date":"2026-11-23","close":722.29},{"date":"2026-11-24","close":718.78},{"date":"2026-11-25","close":716.70},{"date":"2026-11-27","close":728.32},{"date":"2026-11-30","close":732.92},{"date":"2026-12-01","close":739.05},{"date":"2026-12-02","close":738.86},{"date":"2026-12-03","close":739.18},{"date":"2026-12-04","close":728.08},{"date":"2026-12-07","close":721.14},{"date":"2026-12-08","close":724.36},{"date":"2026-12-09","close":724.75},{"date":"2026-12-10","close":703.50},{"date":"2026-12-11","close":705.29},{"date":"2026-12-14","close":697.43},{"date":"2026-12-15","close":688.57},{"date":"2026-12-16","close":696.15},{"date":"2026-12-17","close":719.14},{"date":"2026-12-18","close":727.39},{"date":"2026-12-21","close":731.48},{"date":"2026-12-22","close":728.70},{"date":"2026-12-23","close":735.75},{"date":"2026-12-24","close":740.23}
+  {"date":"2026-08-14","close":776.34},{"date":"2026-08-17","close":772.67},{"date":"2026-08-18","close":767.45},{"date":"2026-08-19","close":769.06},{"date":"2026-08-20","close":762.60},{"date":"2026-08-21","close":765.72},{"date":"2026-08-24","close":763.47},{"date":"2026-08-25","close":765.91},{"date":"2026-08-26","close":766.08},{"date":"2026-08-27","close":771.10},{"date":"2026-08-28","close":769.35},{"date":"2026-08-31","close":767.05},{"date":"2026-09-01","close":761.78},{"date":"2026-09-02","close":765.16},{"date":"2026-09-03","close":773.17},{"date":"2026-09-04","close":770.19},{"date":"2026-09-08","close":765.96},{"date":"2026-09-09","close":762.40},{"date":"2026-09-10","close":757.83},{"date":"2026-09-11","close":764.29},{"date":"2026-09-12","close":760.88},{"date":"2026-09-15","close":757.39},{"date":"2026-09-16","close":754.05},{"date":"2026-09-17","close":762.60},{"date":"2026-09-18","close":761.69},{"date":"2026-09-19","close":773.50},{"date":"2026-09-22","close":773.38},{"date":"2026-09-23","close":767.81},{"date":"2026-09-24","close":767.18},{"date":"2026-09-25","close":771.35},{"date":"2026-09-28","close":765.61},{"date":"2026-09-29","close":764.20},{"date":"2026-09-30","close":762.63},{"date":"2026-10-01","close":763.99},{"date":"2026-10-02","close":769.64},{"date":"2026-10-05","close":774.83},{"date":"2026-10-06","close":779.09},{"date":"2026-10-07","close":777.22},{"date":"2026-10-08","close":773.93},{"date":"2026-10-09","close":778.57},{"date":"2026-10-12","close":778.10},{"date":"2026-10-13","close":778.01},{"date":"2026-10-14","close":769.60},{"date":"2026-10-15","close":771.79},{"date":"2026-10-16","close":763.25},{"date":"2026-10-19","close":766.48},{"date":"2026-10-20","close":769.05},{"date":"2026-10-21","close":773.09},{"date":"2026-10-22","close":763.96},{"date":"2026-10-23","close":759.97},{"date":"2026-10-26","close":765.37},{"date":"2026-10-27","close":769.66},{"date":"2026-10-28","close":772.31},{"date":"2026-10-29","close":769.36},{"date":"2026-10-30","close":755.72},{"date":"2026-11-02","close":752.10},{"date":"2026-11-03","close":754.35},{"date":"2026-11-04","close":766.81},{"date":"2026-11-05","close":733.00},{"date":"2026-11-06","close":735.29},{"date":"2026-11-09","close":752.69},{"date":"2026-11-10","close":749.92},{"date":"2026-11-11","close":759.81},{"date":"2026-11-12","close":757.12},{"date":"2026-11-13","close":754.37},{"date":"2026-11-16","close":739.95},{"date":"2026-11-17","close":732.44},{"date":"2026-11-18","close":730.20},{"date":"2026-11-19","close":715.87},{"date":"2026-11-20","close":689.81},{"date":"2026-11-23","close":722.29},{"date":"2026-11-24","close":718.78},{"date":"2026-11-25","close":716.70},{"date":"2026-11-27","close":728.32},{"date":"2026-11-30","close":732.92},{"date":"2026-12-01","close":739.05},{"date":"2026-12-02","close":738.86},{"date":"2026-12-03","close":739.18},{"date":"2026-12-04","close":728.08},{"date":"2026-12-07","close":721.14},{"date":"2026-12-08","close":724.36},{"date":"2026-12-09","close":724.75},{"date":"2026-12-10","close":703.50},{"date":"2026-12-11","close":705.29},{"date":"2026-12-14","close":697.43},{"date":"2026-12-15","close":688.57},{"date":"2026-12-16","close":696.15},{"date":"2026-12-17","close":719.14},{"date":"2026-12-18","close":727.39},{"date":"2026-12-21","close":731.48},{"date":"2026-12-22","close":728.70},{"date":"2026-12-23","close":734.44},{"date":"2026-12-24","close":740.23},{"date":"2026-12-28","close":738.58},{"date":"2026-12-29","close":736.27},{"date":"2026-12-30","close":729.61}
 ]
 
 function fetchSPYHistory() {
